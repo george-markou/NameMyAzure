@@ -52,14 +52,15 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 0.5rem; }
 .muted, .note { color: var(--muted); font-size: 0.9rem; }
 
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
-main { padding-bottom: 4rem; }
+main.wrap { padding-bottom: 4rem; }
 
 .site-header { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
-.header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
 .brand { font-weight: 700; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
 .brand-mark { font-family: var(--mono); background: var(--blue); color: #fff; border-radius: 5px; padding: 0.1rem 0.35rem; font-size: 0.85rem; }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
-.site-header nav a { text-decoration: none; color: var(--muted); padding: 0.3rem 0.55rem; border-radius: 5px; font-size: 0.93rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0.2rem; min-width: 0; }
+@media (min-width: 60rem) { .header-inner { flex-wrap: nowrap; } .brand { flex-shrink: 0; } }
+.site-header nav a { text-decoration: none; color: var(--muted); padding: 0.3rem 0.45rem; border-radius: 5px; font-size: 0.93rem; }
 .site-header nav a:hover { background: var(--panel); color: var(--ink); }
 .site-header nav a[aria-current="page"] { background: var(--blue-soft); color: var(--blue); font-weight: 600; }
 
@@ -110,6 +111,6 @@ ul.tight { margin: 0.3rem 0; padding-left: 1.2rem; }
 .toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; padding: 0.7rem 1rem; background: var(--panel); border-radius: 8px; font-size: 0.93rem; }
 @media (max-width: 640px) { h1 { font-size: 1.6rem; } th { position: static; } }
 
-.theme-toggle { margin-left: auto; font: inherit; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.theme-toggle { margin-left: auto; flex-shrink: 0; white-space: nowrap; font: inherit; font-size: 0.85rem; display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); cursor: pointer; }
 .theme-toggle:hover { border-color: var(--blue); }
 [data-theme="dark"] .callout.warn { border-color: #9e6a03; }
