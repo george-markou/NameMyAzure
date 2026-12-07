@@ -1,0 +1,99 @@
+---
+import Base from "../../layouts/Base.astro";
+import { openapi } from "../../lib/openapi.mjs";
+import { namingData } from "../../lib/api.mjs";
+import { safeJson } from "../../lib/safe-json.mjs";
+import swaggerCss from "swagger-ui-dist/swagger-ui.css?url";
+import swaggerJs from "swagger-ui-dist/swagger-ui-bundle.js?url";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const spec = openapi(base || "/");
+const d = namingData();
+const nTypes = Object.keys(d.types).length;
+---
+<Base title="API for Bicep and Terraform" description="A read-only JSON API with OpenAPI spec, plus ready-made Bicep and Terraform naming modules." wide>
+  <link rel="stylesheet" href={swaggerCss} />
+  <h1>API for Bicep, Terraform and scripts</h1>
+  <p class="lead">
+    Everything on this site is available as JSON, described by an <a href={`${base}/api/v1/openapi.json`}>OpenAPI 3.1 spec</a>.
+    For infrastructure as code, use the ready-made modules below: they build names at deploy time from the same data
+    ({nTypes} resource types, {Object.keys(d.regions).length} regions).
+  </p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#bicep">Bicep</a><a href="#terraform">Terraform</a><a href="#scripts">Scripts</a><a href="#reference">API reference</a>
+  </nav>
+
+  <h2 id="bicep">Bicep</h2>
+  <p>Download <a href={`${base}/iac/bicep/naming.bicep`}>naming.bicep</a> and <a href={`${base}/iac/bicep/naming-data.json`}>naming-data.json</a> into a <code>naming/</code> folder next to your templates, then import the function:</p>
+  <pre><code>{`import { name, nameInfo } from 'naming/naming.bicep'
+
+param location string = resourceGroup().location
+
+resource kv 'Microsoft.KeyVault/vaults@2023-07-01' = {
+  name: name('kv', 'cnt-erp', '', 'prd', location, '')        // kv-cnt-erp-prd-gwc
+  location: location
+  properties: { ... }
+}
+
+resource st 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+  name: name('st', 'cnterp', '', 'prd', location, '001')      // stcnterpprdgwc001 (no hyphens)
+  ...
+}`}</code></pre>
+  <div class="callout">
+    <p><strong>Why a local file and not a live call?</strong> Bicep can't call an HTTP API while it deploys, and resource names must be known when the deployment starts.
+      The module reads <code>naming-data.json</code> when Bicep compiles, so deployments are repeatable. Refresh the file from <code>{`${base}/api/v1/naming-data.json`}</code> when you want new data,
+      or publish the module to your own Bicep registry.</p>
+    <p>Needs Bicep CLI 0.31 or later. Example: <a href={`${base}/iac/bicep/example.bicep`}>example.bicep</a>.</p>
+  </div>
+
+  <h2 id="terraform">Terraform</h2>
+  <p>Download the module from <a href={`${base}/iac/terraform/naming/main.tf`}>naming/main.tf</a> and <a href={`${base}/iac/terraform/naming/naming-data.json`}>naming-data.json</a>, then:</p>
+  <pre><code>{`module "naming" {
+  source         = "./modules/naming"
+  workload       = "erp"
+  environment    = "prd"
+  location       = var.location            # germanywestcentral
+  instance       = "001"
+  resource_types = ["rg", "vnet", "st", "kv"]
+  # data_url     = "https://<this-site>/api/v1/naming-data.json"   # optional: read the live API instead
+}
+
+resource "azurerm_resource_group" "main" {
+  name     = module.naming.names["rg"]      # rg-erp-prd-gwc-001
+  location = var.location
+}`}</code></pre>
+  <p class="note">The <code>names</code> output fails the plan if a name you asked for is longer than Azure allows, and a check warns on unknown environment codes.
+    With <code>data_url</code> set the module uses the <code>hashicorp/http</code> provider to read the API at plan time. Example: <a href={`${base}/iac/terraform/example/main.tf`}>example/main.tf</a>.</p>
+
+  <h2 id="scripts">Scripts</h2>
+  <pre><code>{`# PowerShell
+$t = Invoke-RestMethod https://<this-site>/api/v1/resource-types/kv.json
+$t.maxLength   # 24
+
+# Bash
+curl -s https://<this-site>/api/v1/regions/germanywestcentral.json
+# {"name":"Germany West Central","code":"gwc","convention":"gwc","namingTool":"dewc","backup":"gwc"}`}</code></pre>
+
+  <h2 id="reference">API reference</h2>
+  <p class="note">The API is a set of static JSON files, so there are only GET requests and no keys. "Try it out" works when the site is served over HTTP.</p>
+  <div id="swagger"></div>
+
+  <script type="application/json" id="spec" set:html={safeJson(spec)} />
+  <script is:inline src={swaggerJs}></script>
+  <script is:inline>
+    window.SwaggerUIBundle({
+      spec: JSON.parse(document.getElementById("spec").textContent),
+      dom_id: "#swagger",
+      deepLinking: true,
+      defaultModelsExpandDepth: 0,
+      docExpansion: "list",
+      validatorUrl: null,          // don't send the spec to the public swagger.io validator
+      supportedSubmitMethods: ["get"],
+    });
+  </script>
+</Base>
+<style>
+  pre { background: var(--code-bg); color: #e6edf3; padding: 1rem 1.1rem; border-radius: 8px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+  pre code { background: none; border: 0; color: inherit; padding: 0; white-space: pre; }
+  #swagger { margin-top: 1rem; background: #fff; color: #1b1f24; border-radius: 10px; padding: 0.5rem 1rem; }
+  #swagger :global(.swagger-ui .info) { display: none; }
+</style>

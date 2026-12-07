@@ -1,0 +1,76 @@
+---
+// Based on the "where to find the lists" page content drafted in the project (page-content/naming-sources.astro),
+// with the hard-coded counts and region rows replaced by the fetched data.
+import Base from "../layouts/Base.astro";
+import links from "../data/links.json";
+import meta from "../data/meta.json";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const byId = Object.fromEntries(links.sources.map((s) => [s.id, s]));
+const src = meta.sources;
+const fmt = (d: string | null | undefined) => (d ? new Date(d).toISOString().slice(0, 10) : null);
+---
+<Base title="Sources" description="Where the official and machine-readable Azure naming lists live, and how this site keeps them up to date.">
+  <h1>Where to find the Azure naming lists</h1>
+  <p class="lead">
+    Microsoft publishes one official list of resource abbreviations and one official page of naming rules.
+    There is <strong>no official list of region abbreviations</strong>. Here's where each list lives, which ones are
+    available as data, and how this site keeps them current.
+  </p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#abbreviations">Resource abbreviations</a><a href="#rules">Naming rules</a><a href="#regions">Region codes</a>
+    <a href="#pipeline">How the data stays current</a><a href="#all">All sources</a>
+  </nav>
+
+  <h2 id="abbreviations">Resource abbreviations</h2>
+  <p>The official source is the Cloud Adoption Framework page <a href={src.cafAbbreviations.page}>{src.cafAbbreviations.title}</a>.
+    It maps each resource type and its resource provider namespace to a short prefix such as <code>rg</code>, <code>vnet</code> or <code>kv</code>.
+    It's a web page, but its Markdown source is on GitHub, which is what the pipeline reads.</p>
+  <p>As data, for scripts, IaC or a generator:</p>
+  <ul>
+    <li><a href={src.namingToolResourceTypes.page}>Azure Naming Tool <code>resourcetypes.json</code></a>: short name plus length, valid characters and a validation regex per type ({src.namingToolResourceTypes.count} types). The CAF naming page recommends this tool.</li>
+    <li><a href={src.azurecaf.page}>aztfmod/azurecaf <code>resourceDefinition.json</code></a>: the Terraform equivalent, with slug, max length, whether dashes are allowed and a regex ({src.azurecaf.count} definitions). Community project, not Microsoft.</li>
+  </ul>
+  <p class="note">The lists mostly agree on common resources, but each adds and renames entries at its own pace. When they differ, treat CAF as the reference. See <a href={`${base}/abbreviations`}>Abbreviations</a> for every difference.</p>
+
+  <h2 id="rules">Naming rules: length, characters and scope</h2>
+  <p><a href={src.nameRules.page}>{src.nameRules.title}</a> lists, per resource provider, where a name must be unique, how long it can be and which characters it can use. Browse it on <a href={`${base}/rules`}>Naming rules</a>.</p>
+
+  <h2 id="regions">Region codes: there is no official list</h2>
+  <p>The CAF guidance only uses full region names in its examples (<code>eastus2</code>, <code>westus</code>). Two lists of short codes are worth knowing:</p>
+  <ul>
+    <li><a href={src.namingToolLocations.page}>Azure Naming Tool <code>resourcelocations.json</code></a>: {src.namingToolLocations.count} regions with short codes. The closest thing to a standard.</li>
+    <li><a href={src.backupGeoCodes.page}>Azure Backup geo-code mapping</a>: the codes Azure Backup and Site Recovery use in private endpoint DNS names. Official, but made for DNS, not naming.</li>
+  </ul>
+  <p><strong>Which should you use?</strong> If your teams generate names with the Naming Tool, use its codes. If you already have codes, keep them and add them as custom locations in the tool. If names don't need to be short, the full ARM name (<code>westeurope</code>) avoids the question. Full comparison: <a href={`${base}/regions`}>Region codes</a>.</p>
+
+  <h2 id="pipeline">How the data stays current</h2>
+  <ol>
+    <li>Every Monday a GitHub Actions workflow downloads the {Object.keys(src).length} sources below (Microsoft Learn pages through their Markdown source in the MicrosoftDocs GitHub repos, the JSON files directly).</li>
+    <li>It parses them into JSON under <code>src/data/</code>, refusing to write anything if a source looks truncated or its format changed.</li>
+    <li>It re-checks every example in the convention against the new rules, and that the convention's abbreviations and region codes still exist.</li>
+    <li>If anything changed, it opens a pull request listing the added, removed and changed entries. Merging it rebuilds and publishes the site.</li>
+  </ol>
+  <p class="note">Last fetched {fmt(meta.fetchedAt)}.</p>
+
+  <h2 id="all">All sources</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Source</th><th>Publisher</th><th>Entries</th><th>Page date / last change</th><th>Fetched from</th></tr></thead>
+    <tbody>
+      {Object.values(src).map((s: any) => (
+        <tr>
+          <td><a href={s.page}>{s.title}</a></td>
+          <td>{s.owner}</td>
+          <td>{s.count}</td>
+          <td>{s.docDate ?? (s.lastCommit ? <a href={s.lastCommit.url}>{fmt(s.lastCommit.date)}</a> : "–")}</td>
+          <td><a href={s.url} class="small">raw</a></td>
+        </tr>
+      ))}
+      <tr>
+        <td><a href={byId["caf-naming"].url}>{byId["caf-naming"].title}</a></td>
+        <td>{byId["caf-naming"].publisher}</td>
+        <td colspan="3" class="muted">Guidance only; not fetched. {byId["caf-naming"].covers}.</td>
+      </tr>
+    </tbody>
+  </table></div>
+</Base>
+<style>.small { font-size: 0.85rem; }</style>

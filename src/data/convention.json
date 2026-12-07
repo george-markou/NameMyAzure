@@ -1,0 +1,558 @@
+{
+ "_comment": "Hand-maintained. The convention from the 'Azure Naming Convention' deck (George Markou, Dec 2026). The pipeline never overwrites this file; it only checks the examples against the fetched rules.",
+ "title": "Azure Naming Convention",
+ "subtitle": "A CAF-based standard for every resource",
+ "tagline": "Consistent names. Predictable cloud.",
+ "pattern": [
+  {
+   "part": "rg",
+   "label": "Resource type",
+   "note": "Official CAF abbreviation"
+  },
+  {
+   "part": "erp",
+   "label": "Workload",
+   "note": "Application or service"
+  },
+  {
+   "part": "app",
+   "label": "Component",
+   "note": "Optional",
+   "optional": true
+  },
+  {
+   "part": "prd",
+   "label": "Environment",
+   "note": "See environment codes"
+  },
+  {
+   "part": "gwc",
+   "label": "Region",
+   "note": "See region codes"
+  },
+  {
+   "part": "001",
+   "label": "Instance",
+   "note": "Three digits"
+  }
+ ],
+ "principles": [
+  {
+   "rule": "Only permanent information in the name. Owner, cost and criticality go in tags."
+  },
+  {
+   "rule": "Lowercase everywhere, hyphen as delimiter wherever Azure allows it.",
+   "bad": [
+    "ERP-Server-New-2",
+    "TestVnet",
+    "Storage1"
+   ],
+   "good": [
+    "vm-erp-app-prd-gwc-001",
+    "vnet-erp-tst-gwc-001",
+    "sterpprdgwc001"
+   ]
+  },
+  {
+   "rule": "Fixed order: type, workload, component, environment, region, instance."
+  },
+  {
+   "rule": "Official CAF abbreviations only. No home-grown ones."
+  },
+  {
+   "rule": "No personal, confidential or sensitive data in names or tags."
+  },
+  {
+   "rule": "Every name checked against Azure length, character and uniqueness rules."
+  }
+ ],
+ "why": "Readable in the Portal, Resource Graph and cost reports. Enforceable with Azure Policy. Predictable for automation.",
+ "environments": [
+  {
+   "code": "prd",
+   "meaning": "Production"
+  },
+  {
+   "code": "uat",
+   "meaning": "User acceptance testing"
+  },
+  {
+   "code": "tst",
+   "meaning": "Test / QA"
+  },
+  {
+   "code": "dev",
+   "meaning": "Development"
+  },
+  {
+   "code": "sbx",
+   "meaning": "Sandbox, not connected to corporate network"
+  },
+  {
+   "code": "shd",
+   "meaning": "Shared platform (hub, identity, management)"
+  },
+  {
+   "code": "dr",
+   "meaning": "Disaster recovery"
+  }
+ ],
+ "regions": [
+  {
+   "code": "gwc",
+   "name": "Germany West Central",
+   "armName": "germanywestcentral",
+   "role": "Primary"
+  },
+  {
+   "code": "itn",
+   "name": "Italy North",
+   "armName": "italynorth",
+   "role": "Secondary / DR"
+  },
+  {
+   "code": "weu",
+   "name": "West Europe",
+   "armName": "westeurope",
+   "role": ""
+  },
+  {
+   "code": "neu",
+   "name": "North Europe",
+   "armName": "northeurope",
+   "role": ""
+  },
+  {
+   "code": "glb",
+   "name": "Global, non-regional resources",
+   "armName": null,
+   "role": ""
+  }
+ ],
+ "regionsNote": "Regions are examples; only regions approved for the customer are added to this list.",
+ "hierarchy": [
+  {
+   "level": "Management group",
+   "pattern": "mg-<org>-<function>",
+   "examples": [
+    "mg-cnt-landingzones"
+   ],
+   "check": "Management/managementGroups",
+   "tf": "azurerm_management_group"
+  },
+  {
+   "level": "Subscription",
+   "pattern": "sub-<workload>-<env>",
+   "examples": [
+    "sub-erp-prd",
+    "sub-connectivity-shd"
+   ],
+   "note": "No CAF-style length rule is published for subscription display names in these sources."
+  },
+  {
+   "level": "Resource group",
+   "pattern": "rg-<workload>[-<component>]-<env>-<region>",
+   "examples": [
+    "rg-erp-prd-gwc",
+    "rg-erp-db-prd-gwc"
+   ],
+   "check": "Resources/resourcegroups",
+   "tf": "azurerm_resource_group"
+  },
+  {
+   "level": "Hub networking",
+   "pattern": "rg-hub-shd-<region>",
+   "examples": [
+    "rg-hub-shd-gwc"
+   ],
+   "check": "Resources/resourcegroups",
+   "tf": "azurerm_resource_group"
+  },
+  {
+   "level": "Management / monitoring",
+   "pattern": "rg-management-shd-<region>",
+   "examples": [
+    "rg-management-shd-gwc"
+   ],
+   "check": "Resources/resourcegroups",
+   "tf": "azurerm_resource_group"
+  },
+  {
+   "level": "Backup",
+   "pattern": "rg-backup-<env>-<region>",
+   "examples": [
+    "rg-backup-prd-gwc"
+   ],
+   "check": "Resources/resourcegroups",
+   "tf": "azurerm_resource_group"
+  }
+ ],
+ "hierarchyNote": "One resource group per workload, environment and region. Never mix production and non-production.",
+ "resources": [
+  {
+   "group": "Networking",
+   "resource": "Virtual network",
+   "abbr": "vnet",
+   "example": "vnet-erp-prd-gwc-001",
+   "check": "Network/virtualNetworks",
+   "tf": "azurerm_virtual_network"
+  },
+  {
+   "group": "Networking",
+   "resource": "Virtual WAN hub",
+   "abbr": "vhub",
+   "example": "vhub-shd-gwc-001",
+   "check": "Network/virtualHubs",
+   "tf": "azurerm_virtual_hub"
+  },
+  {
+   "group": "Networking",
+   "resource": "Azure Firewall",
+   "abbr": "afw",
+   "example": "afw-hub-shd-gwc-001",
+   "check": "Network/azureFirewalls",
+   "tf": "azurerm_firewall"
+  },
+  {
+   "group": "Networking",
+   "resource": "VPN gateway",
+   "abbr": "vgw",
+   "example": "vgw-hub-shd-gwc-001",
+   "check": "Network/virtualNetworkGateways",
+   "tf": "azurerm_virtual_network_gateway"
+  },
+  {
+   "group": "Networking",
+   "resource": "Public IP",
+   "abbr": "pip",
+   "example": "pip-afw-hub-shd-gwc-001",
+   "check": "Network/publicIPAddresses",
+   "tf": "azurerm_public_ip"
+  },
+  {
+   "group": "Networking",
+   "resource": "Application gateway",
+   "abbr": "agw",
+   "example": "agw-web-prd-gwc-001",
+   "check": "Network/applicationGateways",
+   "tf": "azurerm_application_gateway"
+  },
+  {
+   "group": "Networking",
+   "resource": "Bastion",
+   "abbr": "bas",
+   "example": "bas-hub-shd-gwc-001",
+   "check": "Network/bastionHosts",
+   "tf": "azurerm_bastion_host"
+  },
+  {
+   "group": "Networking",
+   "resource": "Private DNS zone",
+   "abbr": "–",
+   "example": "privatelink.blob.core.windows.net",
+   "check": "Network/privateDnsZones",
+   "tf": "azurerm_private_dns_zone"
+  },
+  {
+   "group": "Compute, data, security, operations",
+   "resource": "Windows VM",
+   "abbr": "vm",
+   "example": "vmerpdb001",
+   "check": "Compute/virtualMachines",
+   "property": "Windows",
+   "tf": "azurerm_windows_virtual_machine"
+  },
+  {
+   "group": "Compute, data, security, operations",
+   "resource": "Storage account",
+   "abbr": "st",
+   "example": "stcnterpprdgwc001",
+   "check": "Storage/storageAccounts",
+   "tf": "azurerm_storage_account"
+  },
+  {
+   "group": "Compute, data, security, operations",
+   "resource": "Key Vault",
+   "abbr": "kv",
+   "example": "kv-cnt-erp-prd-gwc",
+   "check": "KeyVault/vaults",
+   "tf": "azurerm_key_vault"
+  },
+  {
+   "group": "Compute, data, security, operations",
+   "resource": "Recovery Services vault",
+   "abbr": "rsv",
+   "example": "rsv-backup-prd-gwc-001",
+   "check": "RecoveryServices/vaults",
+   "tf": "azurerm_recovery_services_vault"
+  },
+  {
+   "group": "Compute, data, security, operations",
+   "resource": "Log Analytics",
+   "abbr": "log",
+   "example": "log-management-shd-gwc-001",
+   "check": "OperationalInsights/workspaces",
+   "tf": "azurerm_log_analytics_workspace"
+  },
+  {
+   "group": "Compute, data, security, operations",
+   "resource": "Managed identity",
+   "abbr": "id",
+   "example": "id-erp-backup-prd-gwc",
+   "check": "ManagedIdentity/userAssignedIdentities",
+   "tf": "azurerm_user_assigned_identity"
+  },
+  {
+   "group": "Compute, data, security, operations",
+   "resource": "AVD host pool",
+   "abbr": "vdpool",
+   "example": "vdpool-finance-prd-gwc-001",
+   "check": "DesktopVirtualization/hostPools",
+   "tf": "azurerm_virtual_desktop_host_pool"
+  },
+  {
+   "group": "Compute, data, security, operations",
+   "resource": "Azure SQL server",
+   "abbr": "sql",
+   "example": "sql-cnt-erp-prd-gwc",
+   "check": "Sql/servers",
+   "property": "Azure SQL Database Server",
+   "tf": "azurerm_mssql_server"
+  }
+ ],
+ "nested": [
+  {
+   "group": "Inside a virtual network",
+   "resource": "Subnet",
+   "pattern": "snet-<role>",
+   "examples": [
+    "snet-app",
+    "snet-db",
+    "snet-pep"
+   ],
+   "check": "Network/virtualnetworks/subnets",
+   "tf": "azurerm_subnet"
+  },
+  {
+   "group": "Inside a virtual network",
+   "resource": "NSG",
+   "pattern": "nsg-<vnet>-<subnet>",
+   "examples": [
+    "nsg-erp-prd-gwc-001-app"
+   ],
+   "check": "Network/networkSecurityGroups",
+   "tf": "azurerm_network_security_group"
+  },
+  {
+   "group": "Inside a virtual network",
+   "resource": "Route table",
+   "pattern": "rt-<vnet>-<subnet>",
+   "examples": [
+    "rt-erp-prd-gwc-001-app"
+   ],
+   "check": "Network/routeTables",
+   "tf": "azurerm_route_table"
+  },
+  {
+   "group": "Inside a virtual network",
+   "resource": "Route (UDR)",
+   "pattern": "udr-<destination>-via-<next hop>",
+   "examples": [
+    "udr-default-via-afw"
+   ],
+   "check": "Network/routeTables/routes",
+   "tf": "azurerm_route"
+  },
+  {
+   "group": "Inside a virtual network",
+   "resource": "Peering",
+   "pattern": "peer-<local vnet>-to-<remote vnet>",
+   "examples": [
+    "peer-vnet-erp-prd-gwc-001-to-vnet-hub-shd-gwc-001"
+   ],
+   "check": "Network/virtualNetworks/virtualNetworkPeerings",
+   "guess": "The deck shortens this example with an ellipsis; the full name here is filled in from the vnet examples.",
+   "tf": "azurerm_virtual_network_peering"
+  },
+  {
+   "group": "Around a VM and private endpoint",
+   "resource": "OS disk",
+   "pattern": "osdisk-<vm>",
+   "examples": [
+    "osdisk-vmerpdb001"
+   ],
+   "check": "Compute/disks",
+   "property": "OS Disk",
+   "tf": "azurerm_managed_disk"
+  },
+  {
+   "group": "Around a VM and private endpoint",
+   "resource": "Data disk",
+   "pattern": "disk-<vm>-<lun>",
+   "examples": [
+    "disk-vmerpdb001-00"
+   ],
+   "check": "Compute/disks",
+   "property": "Data Disk",
+   "tf": "azurerm_managed_disk"
+  },
+  {
+   "group": "Around a VM and private endpoint",
+   "resource": "NIC",
+   "pattern": "nic-<vm>-<##>",
+   "examples": [
+    "nic-vmerpdb001-01"
+   ],
+   "check": "Network/networkInterfaces",
+   "tf": "azurerm_network_interface"
+  },
+  {
+   "group": "Around a VM and private endpoint",
+   "resource": "Private endpoint",
+   "pattern": "pep-<target>-<sub-resource>",
+   "examples": [
+    "pep-kv-cnt-erp-prd-gwc-vault"
+   ],
+   "check": "Network/privateEndpoints",
+   "tf": "azurerm_private_endpoint"
+  },
+  {
+   "group": "Around a VM and private endpoint",
+   "resource": "PE NIC",
+   "pattern": "nic-<pep name> (customNetworkInterfaceName)",
+   "examples": [
+    "nic-pep-kv-cnt-erp-prd-gwc-vault"
+   ],
+   "check": "Network/networkInterfaces",
+   "tf": "azurerm_network_interface"
+  }
+ ],
+ "fixedNames": [
+  "GatewaySubnet",
+  "AzureFirewallSubnet",
+  "AzureFirewallManagementSubnet",
+  "AzureBastionSubnet",
+  "RouteServerSubnet"
+ ],
+ "backup": {
+  "pattern": "bkpol-<datasource>-<tier>-<frequency>-<retention>",
+  "notes": [
+   "CAF defines bkpol for Backup vault policies only. This standard extends it to Recovery Services vault policies.",
+   "In Enhanced VM policies, set a custom restore-point resource group (rg-backup-rp-prd-gwc-) instead of AzureBackupRG_<region>_1."
+  ],
+  "policies": [
+   {
+    "for": "Azure VM (Enhanced)",
+    "examples": [
+     "bkpol-vm-enh-daily-30d",
+     "bkpol-vm-enh-4h-14d"
+    ],
+    "check": "RecoveryServices/vaults/backupPolicies",
+    "tf": "azurerm_backup_policy_vm"
+   },
+   {
+    "for": "Azure VM with LTR",
+    "examples": [
+     "bkpol-vm-enh-daily-30d-12w-12m-7y"
+    ],
+    "check": "RecoveryServices/vaults/backupPolicies",
+    "tf": "azurerm_backup_policy_vm"
+   },
+   {
+    "for": "SQL Server in VM",
+    "examples": [
+     "bkpol-sqlvm-wfull-15mlog-30d"
+    ],
+    "check": "RecoveryServices/vaults/backupPolicies",
+    "tf": "azurerm_recovery_services_vault_backup_police"
+   },
+   {
+    "for": "Azure Files",
+    "examples": [
+     "bkpol-files-daily-30d"
+    ],
+    "check": "RecoveryServices/vaults/backupPolicies",
+    "tf": "azurerm_backup_policy_file_share"
+   },
+   {
+    "for": "Blob / disk (Backup vault)",
+    "examples": [
+     "bkpol-blob-vaulted-30d",
+     "bkpol-disk-4h-7d"
+    ],
+    "check": "DataProtection/backupVaults/backupPolicies",
+    "tf": "azurerm_data_protection_backup_policy_blob_storage"
+   },
+   {
+    "for": "ASR replication policy",
+    "examples": [
+     "asrpol-rpo5m-24h"
+    ],
+    "tf": "azurerm_site_recovery_replication_policy"
+   },
+   {
+    "for": "ASR recovery plan",
+    "examples": [
+     "asrplan-erp-gwc-to-itn"
+    ]
+   }
+  ],
+  "legend": "d / w / m / y = days / weeks / months / years · 4h = every 4 hours · wfull = weekly full · 15mlog = log backup every 15 min"
+ },
+ "exceptions": [
+  {
+   "case": "Windows VM / AVD host",
+   "constraint": "Computer name up to 15 characters",
+   "approach": "Resource name = hostname, compact form"
+  },
+  {
+   "case": "Storage account",
+   "constraint": "3–24 characters, lowercase letters and digits, globally unique",
+   "approach": "No hyphens, shortened workload"
+  },
+  {
+   "case": "Key Vault",
+   "constraint": "3–24 characters, globally unique, name held 90 days after deletion",
+   "approach": "Org code plus shortened workload"
+  },
+  {
+   "case": "Container registry, gallery",
+   "constraint": "Letters and digits only",
+   "approach": "No hyphens"
+  },
+  {
+   "case": "Auto-created resource groups",
+   "constraint": "NetworkWatcherRG, AzureBackupRG_*, MC_*",
+   "approach": "Pre-create, custom prefix, nodeResourceGroup"
+  },
+  {
+   "case": "Arc servers, marketplace apps",
+   "constraint": "Name set by the host or the vendor",
+   "approach": "Accept as-is, enforce tags"
+  }
+ ],
+ "governance": {
+  "Enforce": [
+   "Azure Policy on the landing zones management group",
+   "Audit for 2–4 weeks, then Deny",
+   "Required tags on resource groups, inherited by resources"
+  ],
+  "Automate": [
+   "Shared naming module in Bicep or Terraform",
+   "Azure Naming Tool for Portal users",
+   "PE NIC names and restore-point RG set in IaC"
+  ],
+  "Review": [
+   "Monthly Azure Resource Graph compliance report",
+   "Exceptions approved by Cloud Governance as Policy exemptions with expiry date"
+  ]
+ },
+ "tags": [
+  "Environment",
+  "Workload",
+  "Owner",
+  "CostCenter",
+  "Criticality",
+  "DataClassification"
+ ]
+}

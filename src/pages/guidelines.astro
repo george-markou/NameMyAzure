@@ -1,0 +1,126 @@
+---
+import Base from "../layouts/Base.astro";
+import c from "../data/convention.json";
+import regions from "../data/regions.json";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const byArm = Object.fromEntries(regions.map((r) => [r.armName, r]));
+const groups = (rows: any[]) => [...new Set(rows.map((r) => r.group))].map((g) => ({ g, rows: rows.filter((r) => r.group === g) }));
+---
+<Base title="Guidelines" description="A CAF-based Azure naming convention: principles, name pattern, environment and region codes, hierarchy, nested resources, backup policies, exceptions and governance.">
+  <h1>{c.title}</h1>
+  <p class="lead">{c.subtitle}. {c.tagline}</p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#principles">Principles</a><a href="#structure">Name structure</a><a href="#hierarchy">Hierarchy</a>
+    <a href="#resources">Core resources</a><a href="#nested">Nested resources</a><a href="#backup">Backup &amp; DR</a>
+    <a href="#exceptions">Exceptions &amp; limits</a><a href="#governance">Governance</a>
+  </nav>
+
+  <h2 id="principles">Six rules behind every name</h2>
+  <ol class="principles">
+    {c.principles.map((p) => (
+      <li>
+        {p.rule}
+        {p.bad && (
+          <div class="compare">
+            <span class="muted">Instead of</span> {p.bad.map((b) => <code class="no">{b}</code>)}
+            <span class="muted">we get</span> {p.good!.map((g) => <code class="yes">{g}</code>)}
+          </div>
+        )}
+      </li>
+    ))}
+  </ol>
+  <p class="callout"><strong>Why it matters.</strong> {c.why}</p>
+
+  <h2 id="structure">One pattern for every resource</h2>
+  <div class="pattern">
+    {c.pattern.map((p, i) => (<>{i > 0 && <span class="dash">-</span>}<div class:list={["seg", { opt: p.optional }]}><b>{p.part}</b><span>{p.label}</span></div></>))}
+  </div>
+  <div class="grid">
+    <div>
+      <h3>Environments</h3>
+      <table><thead><tr><th>Code</th><th>Meaning</th></tr></thead>
+        <tbody>{c.environments.map((e) => <tr><td><code>{e.code}</code></td><td>{e.meaning}</td></tr>)}</tbody></table>
+    </div>
+    <div>
+      <h3>Regions</h3>
+      <table><thead><tr><th>Code</th><th>Meaning</th><th>Naming Tool</th><th>Backup</th></tr></thead>
+        <tbody>
+          {c.regions.map((r) => {
+            const x = r.armName ? byArm[r.armName] : null;
+            return (
+              <tr>
+                <td><code class="ours">{r.code}</code></td>
+                <td>{r.name}{r.role && <span class="muted"> ({r.role.toLowerCase()})</span>}</td>
+                <td>{x ? <code class:list={{ diff: x.namingTool !== r.code }}>{x.namingTool ?? "–"}</code> : "–"}</td>
+                <td>{x ? <code class:list={{ diff: x.backupGeoCode !== r.code }}>{x.backupGeoCode ?? "–"}</code> : "–"}</td>
+              </tr>
+            );
+          })}
+        </tbody></table>
+      <p class="note">{c.regionsNote} Highlighted codes differ from ours. <a href={`${base}/regions`}>Why the lists differ</a>.</p>
+    </div>
+  </div>
+
+  <h2 id="hierarchy">From management group to resource group</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Level</th><th>Pattern</th><th>Example</th></tr></thead>
+    <tbody>{c.hierarchy.map((h) => <tr><td>{h.level}</td><td><code>{h.pattern}</code></td><td>{h.examples.map((e) => <code>{e}</code>).reduce((a: any, b: any) => [a, " · ", b])}</td></tr>)}</tbody>
+  </table></div>
+  <p class="callout">{c.hierarchyNote}</p>
+
+  <h2 id="resources">Core resources at a glance</h2>
+  <div class="grid two">
+    {groups(c.resources).map(({ g, rows }) => (
+      <div>
+        <h3>{g}</h3>
+        <table><thead><tr><th>Resource</th><th>Abbr.</th><th>Example</th></tr></thead>
+          <tbody>{rows.map((r) => <tr><td>{r.resource}</td><td><code>{r.abbr}</code></td><td><code>{r.example}</code></td></tr>)}</tbody></table>
+      </div>
+    ))}
+  </div>
+  <p class="note">Each example is checked against today's rules on the <a href={`${base}/examples`}>Examples</a> page. Full list of abbreviations: <a href={`${base}/abbreviations`}>Abbreviations</a>.</p>
+
+  <h2 id="nested">Nested resources inherit context</h2>
+  <div class="grid two">
+    {groups(c.nested).map(({ g, rows }) => (
+      <div>
+        <h3>{g}</h3>
+        <table><thead><tr><th>Resource</th><th>Pattern / example</th></tr></thead>
+          <tbody>{rows.map((r) => <tr><td>{r.resource}</td><td><code>{r.pattern}</code><br />{r.examples.map((e) => <code>{e}</code>)}</td></tr>)}</tbody></table>
+      </div>
+    ))}
+  </div>
+  <p class="callout"><strong>Fixed by Azure:</strong> {c.fixedNames.map((n) => <code>{n}</code>).reduce((a: any, b: any) => [a, " · ", b])}</p>
+
+  <h2 id="backup">Backup policies that explain themselves</h2>
+  <p><code style="font-size:1.1rem">{c.backup.pattern}</code></p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Policy for</th><th>Example</th></tr></thead>
+    <tbody>{c.backup.policies.map((p) => <tr><td>{p.for}</td><td>{p.examples.map((e) => <code>{e}</code>).reduce((a: any, b: any) => [a, " · ", b])}</td></tr>)}</tbody>
+  </table></div>
+  <p class="note"><strong>Legend:</strong> {c.backup.legend}</p>
+  <div class="callout">{c.backup.notes.map((n) => <p>{n}</p>)}</div>
+
+  <h2 id="exceptions">Where Azure sets the rules</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Case</th><th>Constraint</th><th>Our approach</th></tr></thead>
+    <tbody>{c.exceptions.map((e) => <tr><td>{e.case}</td><td>{e.constraint}</td><td>{e.approach}</td></tr>)}</tbody>
+  </table></div>
+
+  <h2 id="governance">Enforced, not just documented</h2>
+  <div class="grid">
+    {Object.entries(c.governance).map(([k, items]) => (
+      <div class="card"><h3>{k}</h3><ul class="tight">{(items as string[]).map((i) => <li>{i}</li>)}</ul></div>
+    ))}
+  </div>
+  <p><strong>Mandatory tags:</strong> {c.tags.map((t) => <code>{t}</code>).reduce((a: any, b: any) => [a, " · ", b])}</p>
+</Base>
+
+<style>
+  .principles { padding-left: 1.4rem; display: grid; gap: 0.6rem; }
+  .compare { margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-size: 0.93rem; }
+  code.no { text-decoration: line-through; color: var(--bad); }
+  code.yes { color: var(--ok); }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); }
+  td code { white-space: normal; word-break: break-all; }
+</style>

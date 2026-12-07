@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import rules from "../data/name-rules.json";
+import meta from "../data/meta.json";
+const s = meta.sources.nameRules;
+const total = rules.reduce((n, r) => n + r.entities.length, 0);
+---
+<Base title="Naming rules" description="Length, allowed characters and uniqueness scope for every Azure resource type, from Microsoft Learn." wide>
+  <h1>Naming rules and restrictions</h1>
+  <p class="lead">
+    From Microsoft Learn: <a href={s.page}>Naming rules and restrictions for Azure resources</a>
+    ({total} resource types{s.docDate && `, page dated ${s.docDate}`}). This is the authority on what Azure accepts.
+  </p>
+  <div class="callout">
+    <p>Names are case-insensitive unless the rule says otherwise. Use lowercase anyway.</p>
+    <p>Scope <strong>global</strong> means the name must be unique across all of Azure (it usually becomes part of a DNS name).</p>
+    <p>Resources with a public endpoint can't include reserved words or trademarks, and no name should contain <code>#</code>.</p>
+  </div>
+  <div class="toolbar">
+    <input type="search" placeholder="Search: storageAccounts, KeyVault, 24…" data-filter-for="rules" aria-label="Search rules" />
+    <select data-filter-extra="rules" aria-label="Scope">
+      <option value="">All scopes</option>
+      <option value="scope-global">Global (unique across Azure)</option>
+      <option value="scope-resource-group">Resource group</option>
+      <option value="scope-subscription">Subscription</option>
+      <option value="scope-parent">Parent resource</option>
+    </select>
+    <span class="muted" data-count-for="rules"></span>
+  </div>
+  <div class="table-scroll"><table id="rules">
+    <thead><tr><th>Namespace</th><th>Entity</th><th>Scope</th><th>Length</th><th>Valid characters</th></tr></thead>
+    <tbody>
+      {rules.flatMap((n) => n.entities.map((e) => {
+        const sc = e.scope.toLowerCase();
+        const tag = sc.includes("global") ? "scope-global" : sc.includes("resource group") ? "scope-resource-group" : sc.includes("subscription") ? "scope-subscription" : "scope-parent";
+        return (
+          <tr data-tags={tag}>
+            <td class="small"><code>{n.namespace}</code></td>
+            <td><code>{e.entity}</code></td>
+            <td>{sc.includes("global") ? <span class="badge warn">{e.scope}</span> : e.scope}</td>
+            <td class="nowrap">{e.length}</td>
+            <td class="small">{e.validCharacters}</td>
+          </tr>
+        );
+      }))}
+    </tbody>
+  </table></div>
+</Base>
+<style>
+  .small { font-size: 0.85rem; }
+  .nowrap { white-space: nowrap; }
+  td:last-child { min-width: 18rem; }
+  td code { white-space: normal; word-break: break-all; }
+</style>

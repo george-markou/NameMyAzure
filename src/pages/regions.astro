@@ -1,0 +1,102 @@
+---
+import Base from "../layouts/Base.astro";
+import c from "../data/convention.json";
+import regions from "../data/regions.json";
+import meta from "../data/meta.json";
+const nt = meta.sources.namingToolLocations;
+const bk = meta.sources.backupGeoCodes;
+const byArm = Object.fromEntries(regions.map((r) => [r.armName, r]));
+const count = (s: string) => regions.filter((r) => r.status === s).length;
+const statusLabel: Record<string, [string, string]> = {
+  match: ["ok", "Same"],
+  differs: ["warn", "Differs"],
+  namingToolOnly: ["info", "Naming Tool only"],
+  backupOnly: ["info", "Backup only"],
+};
+const source = (code: string, x: any) =>
+  code === x?.backupGeoCode && code === x?.namingTool ? "Both lists" : code === x?.backupGeoCode ? "Azure Backup geo-code" : code === x?.namingTool ? "Azure Naming Tool" : "Neither list (own choice)";
+---
+<Base title="Region codes" description="Azure region abbreviations: the Azure Naming Tool short names and the Azure Backup geo-codes side by side, with the codes this convention uses." wide>
+  <h1>Region codes</h1>
+  <p class="lead">
+    Microsoft publishes <strong>no official list of region abbreviations</strong>; CAF examples use full names like <code>eastus2</code>.
+    Two lists exist, and they often disagree. Pick one, write it down, and use it everywhere.
+  </p>
+
+  <h2>The codes this convention uses</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Our code</th><th>Region</th><th>Role</th><th>ARM name</th><th>Azure Naming Tool</th><th>Azure Backup geo-code</th><th>Where our code comes from</th></tr></thead>
+    <tbody>
+      {c.regions.map((r) => {
+        const x = r.armName ? byArm[r.armName] : null;
+        return (
+          <tr>
+            <td><code class="ours">{r.code}</code></td>
+            <td>{r.name}</td>
+            <td>{r.role || "–"}</td>
+            <td>{r.armName ? <code>{r.armName}</code> : "–"}</td>
+            <td>{x ? <code class:list={{ diff: x.namingTool !== r.code }}>{x.namingTool ?? "–"}</code> : "–"}</td>
+            <td>{x ? <code class:list={{ diff: x.backupGeoCode !== r.code }}>{x.backupGeoCode ?? "–"}</code> : "–"}</td>
+            <td>{r.armName ? source(r.code, x) : "Convention only (not a region)"}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table></div>
+
+  <div class="callout warn">
+    <p><strong>What this means in practice.</strong></p>
+    <p><code>gwc</code> comes from the Azure Backup geo-codes; the Naming Tool uses <code>dewc</code>. <code>itn</code> is the same in both lists.</p>
+    <p><code>weu</code> and <code>neu</code> are in <em>neither</em> list: the Naming Tool uses <code>euw</code> / <code>eun</code> and Azure Backup uses <code>we</code> / <code>ne</code>.
+      They're a common community choice, which is fine as long as it's written down.</p>
+    <p>If your teams use the Azure Naming Tool, either switch to its codes (<code>dewc</code>, <code>euw</code>, <code>eun</code>) or enter the convention's codes as custom locations in the tool.</p>
+  </div>
+
+  <h2>All regions, both lists</h2>
+  <p>
+    <a href={nt.page}>Azure Naming Tool resourcelocations.json</a> ({nt.count} regions) is the closest thing to a standard for naming.
+    The <a href={bk.page}>Azure Backup geo-code mapping</a> ({bk.count} codes) is what Azure Backup and Site Recovery use in private endpoint DNS names.
+    {count("match")} regions share a code, {count("differs")} differ. Backup codes are shown in lowercase.
+  </p>
+
+  <div class="toolbar">
+    <input type="search" placeholder="Search: germany, gwc, westeurope…" data-filter-for="regions" aria-label="Search regions" />
+    <select data-filter-extra="regions" aria-label="Status">
+      <option value="">All</option>
+      <option value="differs">Differs</option>
+      <option value="match">Same in both</option>
+      <option value="collision">Code means another region in the other list</option>
+      <option value="ntonly">Naming Tool only</option>
+      <option value="bkonly">Backup only</option>
+    </select>
+    <span class="muted" data-count-for="regions"></span>
+  </div>
+  <div class="table-scroll"><table id="regions">
+    <thead><tr><th>Region</th><th>ARM name</th><th>Naming Tool</th><th>Backup geo-code</th><th>Status</th><th>Our code</th></tr></thead>
+    <tbody>
+      {regions.map((r) => {
+        const [cls, label] = statusLabel[r.status];
+        const tags = [r.status === "match" ? "match" : r.status === "differs" ? "differs" : r.status === "namingToolOnly" ? "ntonly" : "bkonly", r.collisions && "collision"].filter(Boolean).join(" ");
+        return (
+          <tr data-tags={tags} class:list={{ highlight: r.ourCode }}>
+            <td>{r.name}</td>
+            <td><code>{r.armName}</code></td>
+            <td>{r.namingTool ? <code>{r.namingTool}</code> : "–"}</td>
+            <td>{r.backupGeoCode ? <code>{r.backupGeoCode}</code> : "–"}{r.backupAltCodes && <span class="muted"> also {r.backupAltCodes.join(", ")}</span>}</td>
+            <td>
+              <span class={`badge ${cls}`}>{label}</span>
+              {r.collisions?.map((k) => <div class="small no">{k.code} means {k.means} in the {k.list === "backup" ? "Backup" : "Naming Tool"} list</div>)}
+            </td>
+            <td>{r.ourCode ? <code class="ours">{r.ourCode}</code> : ""}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table></div>
+  <p class="note">"Backup only" rows include internal or restricted regions (EUAP canaries, North East US 5, Southeast US) and regions the Naming Tool hasn't added yet.
+    The ARM name is derived from the display name.</p>
+</Base>
+<style>
+  .small { font-size: 0.8rem; margin-top: 0.2rem; }
+  tr.highlight { background: var(--blue-soft); }
+</style>

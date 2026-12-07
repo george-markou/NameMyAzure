@@ -1,0 +1,71 @@
+{
+  "verified": "2026-12-06",
+  "sources": [
+    {
+      "id": "caf-abbreviations",
+      "title": "Abbreviation recommendations for Azure resources",
+      "publisher": "Microsoft Learn (Cloud Adoption Framework)",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations",
+      "kind": "official",
+      "covers": "Resource abbreviations (rg, vnet, kv, st, ...)",
+      "machineReadable": false
+    },
+    {
+      "id": "caf-naming",
+      "title": "Define your naming convention",
+      "publisher": "Microsoft Learn (Cloud Adoption Framework)",
+      "url": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-naming",
+      "kind": "official",
+      "covers": "Naming components and order (type, workload, environment, region, instance)",
+      "machineReadable": false
+    },
+    {
+      "id": "arm-name-rules",
+      "title": "Naming rules and restrictions for Azure resources",
+      "publisher": "Microsoft Learn (Azure Resource Manager)",
+      "url": "https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules",
+      "kind": "official",
+      "covers": "Scope, length and allowed characters per resource type",
+      "machineReadable": false
+    },
+    {
+      "id": "naming-tool-types",
+      "title": "Azure Naming Tool resourcetypes.json",
+      "publisher": "GitHub Azure/AzureNamingTool",
+      "url": "https://github.com/Azure/AzureNamingTool/blob/main/src/repository/resourcetypes.json",
+      "raw": "https://raw.githubusercontent.com/Azure/AzureNamingTool/main/src/repository/resourcetypes.json",
+      "kind": "microsoft-community",
+      "covers": "Short name, min/max length, valid characters and regex per resource type (432 entries on 2026-12-06)",
+      "machineReadable": true
+    },
+    {
+      "id": "naming-tool-locations",
+      "title": "Azure Naming Tool resourcelocations.json",
+      "publisher": "GitHub Azure/AzureNamingTool",
+      "url": "https://github.com/Azure/AzureNamingTool/blob/main/src/repository/resourcelocations.json",
+      "raw": "https://raw.githubusercontent.com/Azure/AzureNamingTool/main/src/repository/resourcelocations.json",
+      "kind": "microsoft-community",
+      "covers": "Region short codes (72 regions on 2026-12-06)",
+      "machineReadable": true
+    },
+    {
+      "id": "azurecaf",
+      "title": "aztfmod/terraform-provider-azurecaf resourceDefinition.json",
+      "publisher": "GitHub aztfmod",
+      "url": "https://github.com/aztfmod/terraform-provider-azurecaf/blob/main/resourceDefinition.json",
+      "raw": "https://raw.githubusercontent.com/aztfmod/terraform-provider-azurecaf/main/resourceDefinition.json",
+      "kind": "community",
+      "covers": "Terraform slug, min/max length, dashes allowed, validation regex (520 entries on 2026-12-06)",
+      "machineReadable": true
+    },
+    {
+      "id": "backup-geo-codes",
+      "title": "Geo-code mapping (Azure Backup)",
+      "publisher": "Microsoft Learn (Azure Backup)",
+      "url": "https://learn.microsoft.com/azure/backup/scripts/geo-code-list",
+      "kind": "official",
+      "covers": "Region geo-codes used by Azure Backup / Site Recovery in private endpoint DNS. Not a naming standard.",
+      "machineReadable": false
+    }
+  ]
+}

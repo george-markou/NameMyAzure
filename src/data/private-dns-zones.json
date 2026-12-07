@@ -1,0 +1,2575 @@
+[
+ {
+  "cloud": "Commercial",
+  "category": "AI + Machine Learning",
+  "resource": "Azure Machine Learning workspace",
+  "namespace": "Microsoft.MachineLearningServices/workspaces",
+  "subresource": "amlworkspace",
+  "zones": [
+   "privatelink.api.azureml.ms",
+   "privatelink.notebooks.azure.net"
+  ],
+  "forwarders": [
+   "api.azureml.ms",
+   "notebooks.azure.net",
+   "instances.ml.azure.ms",
+   "aznbcontent.net",
+   "inference.ml.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "AI + Machine Learning",
+  "resource": "Azure Machine Learning registry",
+  "namespace": "Microsoft.MachineLearningServices/registries",
+  "subresource": "amlregistry",
+  "zones": [
+   "privatelink.api.azureml.ms"
+  ],
+  "forwarders": [
+   "api.azureml.ms"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "AI + Machine Learning",
+  "resource": "Foundry Tools",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "subresource": "account",
+  "zones": [
+   "privatelink.cognitiveservices.azure.com",
+   "privatelink.openai.azure.com",
+   "privatelink.services.ai.azure.com"
+  ],
+  "forwarders": [
+   "cognitiveservices.azure.com",
+   "openai.azure.com",
+   "services.ai.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "AI + Machine Learning",
+  "resource": "Azure Bot Service",
+  "namespace": "Microsoft.BotService/botServices",
+  "subresource": "Bot",
+  "zones": [
+   "privatelink.directline.botframework.com"
+  ],
+  "forwarders": [
+   "directline.botframework.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "AI + Machine Learning",
+  "resource": "Azure Bot Service",
+  "namespace": "Microsoft.BotService/botServices",
+  "subresource": "Token",
+  "zones": [
+   "privatelink.token.botframework.com"
+  ],
+  "forwarders": [
+   "token.botframework.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Synapse Analytics",
+  "namespace": "Microsoft.Synapse/workspaces",
+  "subresource": "Sql",
+  "zones": [
+   "privatelink.sql.azuresynapse.net"
+  ],
+  "forwarders": [
+   "sql.azuresynapse.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Synapse Analytics",
+  "namespace": "Microsoft.Synapse/workspaces",
+  "subresource": "SqlOnDemand",
+  "zones": [
+   "privatelink.sql.azuresynapse.net"
+  ],
+  "forwarders": [
+   "sql.azuresynapse.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Synapse Analytics",
+  "namespace": "Microsoft.Synapse/workspaces",
+  "subresource": "Dev",
+  "zones": [
+   "privatelink.dev.azuresynapse.net"
+  ],
+  "forwarders": [
+   "dev.azuresynapse.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Synapse Studio",
+  "namespace": "Microsoft.Synapse/privateLinkHubs",
+  "subresource": "Web",
+  "zones": [
+   "privatelink.azuresynapse.net"
+  ],
+  "forwarders": [
+   "azuresynapse.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Event Hubs",
+  "namespace": "Microsoft.EventHub/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.windows.net",
+   "privatelink.eventhubs.azure.net"
+  ],
+  "forwarders": [
+   "servicebus.windows.net",
+   "eventhubs.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Service Bus",
+  "namespace": "Microsoft.ServiceBus/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.windows.net",
+   "privatelink.servicebus.azure.net"
+  ],
+  "forwarders": [
+   "servicebus.windows.net",
+   "servicebus.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Data Factory",
+  "namespace": "Microsoft.DataFactory/factories",
+  "subresource": "dataFactory",
+  "zones": [
+   "privatelink.datafactory.azure.net"
+  ],
+  "forwarders": [
+   "datafactory.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Data Factory",
+  "namespace": "Microsoft.DataFactory/factories",
+  "subresource": "portal",
+  "zones": [
+   "privatelink.adf.azure.com"
+  ],
+  "forwarders": [
+   "adf.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure HDInsight",
+  "namespace": "Microsoft.HDInsight/clusters",
+  "subresource": "gateway headnode",
+  "zones": [
+   "privatelink.azurehdinsight.net"
+  ],
+  "forwarders": [
+   "azurehdinsight.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Data Explorer",
+  "namespace": "Microsoft.Kusto/Clusters",
+  "subresource": "cluster",
+  "zones": [
+   "privatelink.{regionName}.kusto.windows.net",
+   "privatelink.blob.core.windows.net",
+   "privatelink.queue.core.windows.net",
+   "privatelink.table.core.windows.net"
+  ],
+  "forwarders": [
+   "{regionName}.kusto.windows.net",
+   "blob.core.windows.net",
+   "queue.core.windows.net",
+   "table.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Microsoft Power BI",
+  "namespace": "Microsoft.PowerBI/privateLinkServicesForPowerBI",
+  "subresource": "tenant",
+  "zones": [
+   "privatelink.analysis.windows.net",
+   "privatelink.pbidedicated.windows.net",
+   "privatelink.prod.powerquery.microsoft.com"
+  ],
+  "forwarders": [
+   "analysis.windows.net",
+   "pbidedicated.windows.net",
+   "prod.powerquery.microsoft.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Azure Databricks",
+  "namespace": "Microsoft.Databricks/workspaces",
+  "subresource": "databricks_ui_api browser_authentication",
+  "zones": [
+   "privatelink.azuredatabricks.net"
+  ],
+  "forwarders": [
+   "azuredatabricks.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Analytics",
+  "resource": "Microsoft Fabric",
+  "namespace": "Microsoft.Fabric/privateLinkServicesForFabric",
+  "subresource": "workspace",
+  "zones": [
+   "privatelink.fabric.microsoft.com"
+  ],
+  "forwarders": [
+   "fabric.microsoft.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Compute",
+  "resource": "Azure Batch",
+  "namespace": "Microsoft.Batch/batchAccounts",
+  "subresource": "batchAccount",
+  "zones": [
+   "privatelink.batch.azure.com"
+  ],
+  "forwarders": [
+   "{regionName}.batch.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Compute",
+  "resource": "Azure Batch",
+  "namespace": "Microsoft.Batch/batchAccounts",
+  "subresource": "nodeManagement",
+  "zones": [
+   "privatelink.batch.azure.com"
+  ],
+  "forwarders": [
+   "{regionName}.service.batch.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Compute",
+  "resource": "Azure Virtual Desktop",
+  "namespace": "Microsoft.DesktopVirtualization/workspaces",
+  "subresource": "global",
+  "zones": [
+   "privatelink-global.wvd.microsoft.com"
+  ],
+  "forwarders": [
+   "wvd.microsoft.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Compute",
+  "resource": "Azure Virtual Desktop",
+  "namespace": "Microsoft.DesktopVirtualization/workspaces",
+  "subresource": "feed",
+  "zones": [
+   "privatelink.wvd.microsoft.com"
+  ],
+  "forwarders": [
+   "wvd.microsoft.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Compute",
+  "resource": "Azure Virtual Desktop",
+  "namespace": "Microsoft.DesktopVirtualization/hostpools",
+  "subresource": "connection",
+  "zones": [
+   "privatelink.wvd.microsoft.com"
+  ],
+  "forwarders": [
+   "wvd.microsoft.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Containers",
+  "resource": "Azure Kubernetes Service - Kubernetes API",
+  "namespace": "Microsoft.ContainerService/managedClusters",
+  "subresource": "management",
+  "zones": [
+   "privatelink.{regionName}.azmk8s.io",
+   "{subzone}.privatelink.{regionName}.azmk8s.io"
+  ],
+  "forwarders": [
+   "{regionName}.azmk8s.io"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Containers",
+  "resource": "Azure Container Apps",
+  "namespace": "Microsoft.App/ManagedEnvironments",
+  "subresource": "managedEnvironments",
+  "zones": [
+   "privatelink.{regionName}.azurecontainerapps.io"
+  ],
+  "forwarders": [
+   "azurecontainerapps.io"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Containers",
+  "resource": "Azure Container Registry",
+  "namespace": "Microsoft.ContainerRegistry/registries",
+  "subresource": "registry",
+  "zones": [
+   "privatelink.azurecr.io",
+   "{regionName}.data.privatelink.azurecr.io"
+  ],
+  "forwarders": [
+   "azurecr.io",
+   "{regionName}.data.azurecr.io"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure SQL Database",
+  "namespace": "Microsoft.Sql/servers",
+  "subresource": "sqlServer",
+  "zones": [
+   "privatelink.database.windows.net"
+  ],
+  "forwarders": [
+   "database.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure SQL Managed Instance",
+  "namespace": "Microsoft.Sql/managedInstances",
+  "subresource": "managedInstance",
+  "zones": [
+   "privatelink.{dnsPrefix}.database.windows.net"
+  ],
+  "forwarders": [
+   "{dnsPrefix}.database.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Sql",
+  "zones": [
+   "privatelink.documents.azure.com"
+  ],
+  "forwarders": [
+   "documents.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "SqlDedicated",
+  "zones": [
+   "privatelink.sqlx.cosmos.azure.com"
+  ],
+  "forwarders": [
+   "sqlx.cosmos.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "MongoDB",
+  "zones": [
+   "privatelink.mongo.cosmos.azure.com"
+  ],
+  "forwarders": [
+   "mongo.cosmos.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Cassandra",
+  "zones": [
+   "privatelink.cassandra.cosmos.azure.com"
+  ],
+  "forwarders": [
+   "cassandra.cosmos.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Gremlin",
+  "zones": [
+   "privatelink.gremlin.cosmos.azure.com"
+  ],
+  "forwarders": [
+   "gremlin.cosmos.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Table",
+  "zones": [
+   "privatelink.table.cosmos.azure.com"
+  ],
+  "forwarders": [
+   "table.cosmos.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Analytical",
+  "zones": [
+   "privatelink.analytics.cosmos.azure.com"
+  ],
+  "forwarders": [
+   "analytics.cosmos.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DBforPostgreSQL/serverGroupsv2",
+  "subresource": "coordinator",
+  "zones": [
+   "privatelink.postgres.cosmos.azure.com"
+  ],
+  "forwarders": [
+   "postgres.cosmos.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure DocumentDB",
+  "namespace": "Microsoft.DocumentDB/mongoClusters",
+  "subresource": "MongoCluster",
+  "zones": [
+   "privatelink.mongocluster.cosmos.azure.com"
+  ],
+  "forwarders": [
+   "mongocluster.cosmos.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Database for PostgreSQL - Single server",
+  "namespace": "Microsoft.DBforPostgreSQL/servers",
+  "subresource": "postgresqlServer",
+  "zones": [
+   "privatelink.postgres.database.azure.com"
+  ],
+  "forwarders": [
+   "postgres.database.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Database for PostgreSQL - Flexible server",
+  "namespace": "Microsoft.DBforPostgreSQL/flexibleServers",
+  "subresource": "postgresqlServer",
+  "zones": [
+   "privatelink.postgres.database.azure.com"
+  ],
+  "forwarders": [
+   "postgres.database.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Database for MySQL - Single Server",
+  "namespace": "Microsoft.DBforMySQL/servers",
+  "subresource": "mysqlServer",
+  "zones": [
+   "privatelink.mysql.database.azure.com"
+  ],
+  "forwarders": [
+   "mysql.database.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Database for MySQL - Flexible Server",
+  "namespace": "Microsoft.DBforMySQL/flexibleServers",
+  "subresource": "mysqlServer",
+  "zones": [
+   "privatelink.mysql.database.azure.com"
+  ],
+  "forwarders": [
+   "mysql.database.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Database for MariaDB",
+  "namespace": "Microsoft.DBforMariaDB/servers",
+  "subresource": "mariadbServer",
+  "zones": [
+   "privatelink.mariadb.database.azure.com"
+  ],
+  "forwarders": [
+   "mariadb.database.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cache for Redis",
+  "namespace": "Microsoft.Cache/Redis",
+  "subresource": "redisCache",
+  "zones": [
+   "privatelink.redis.cache.windows.net"
+  ],
+  "forwarders": [
+   "redis.cache.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Cache for Redis Enterprise",
+  "namespace": "Microsoft.Cache/RedisEnterprise",
+  "subresource": "redisEnterprise",
+  "zones": [
+   "privatelink.redisenterprise.cache.azure.net"
+  ],
+  "forwarders": [
+   "{cachename}.{region}.redisenterprise.cache.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Databases",
+  "resource": "Azure Managed Redis",
+  "namespace": "Microsoft.Cache/RedisEnterprise",
+  "subresource": "redisEnterprise",
+  "zones": [
+   "privatelink.redis.azure.net"
+  ],
+  "forwarders": [
+   "{region}.redis.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Hybrid + multicloud",
+  "resource": "Azure Arc",
+  "namespace": "Microsoft.HybridCompute/privateLinkScopes",
+  "subresource": "hybridcompute",
+  "zones": [
+   "privatelink.his.arc.azure.com",
+   "privatelink.guestconfiguration.azure.com",
+   "privatelink.dp.kubernetesconfiguration.azure.com"
+  ],
+  "forwarders": [
+   "his.arc.azure.com",
+   "guestconfiguration.azure.com",
+   "dp.kubernetesconfiguration.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Integration",
+  "resource": "Azure Service Bus",
+  "namespace": "Microsoft.ServiceBus/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.windows.net",
+   "privatelink.servicebus.azure.net"
+  ],
+  "forwarders": [
+   "servicebus.windows.net",
+   "servicebus.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Integration",
+  "resource": "Azure Event Grid",
+  "namespace": "Microsoft.EventGrid/topics",
+  "subresource": "topic",
+  "zones": [
+   "privatelink.eventgrid.azure.net"
+  ],
+  "forwarders": [
+   "eventgrid.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Integration",
+  "resource": "Azure Event Grid",
+  "namespace": "Microsoft.EventGrid/domains",
+  "subresource": "domain",
+  "zones": [
+   "privatelink.eventgrid.azure.net"
+  ],
+  "forwarders": [
+   "eventgrid.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Integration",
+  "resource": "Azure Event Grid",
+  "namespace": "Microsoft.EventGrid/namespaces",
+  "subresource": "topic",
+  "zones": [
+   "privatelink.eventgrid.azure.net"
+  ],
+  "forwarders": [
+   "eventgrid.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Integration",
+  "resource": "Azure Event Grid",
+  "namespace": "Microsoft.EventGrid/namespaces",
+  "subresource": "topicSpace",
+  "zones": [
+   "privatelink.ts.eventgrid.azure.net"
+  ],
+  "forwarders": [
+   "eventgrid.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Integration",
+  "resource": "Azure Event Grid",
+  "namespace": "Microsoft.EventGrid/partnerNamespaces",
+  "subresource": "partnernamespace",
+  "zones": [
+   "privatelink.eventgrid.azure.net"
+  ],
+  "forwarders": [
+   "eventgrid.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Integration",
+  "resource": "Azure API Management",
+  "namespace": "Microsoft.ApiManagement/service",
+  "subresource": "Gateway",
+  "zones": [
+   "privatelink.azure-api.net"
+  ],
+  "forwarders": [
+   "azure-api.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Integration",
+  "resource": "Azure Health Data Services",
+  "namespace": "Microsoft.HealthcareApis/workspaces",
+  "subresource": "healthcareworkspace",
+  "zones": [
+   "privatelink.azurehealthcareapis.com",
+   "privatelink.dicom.azurehealthcareapis.com"
+  ],
+  "forwarders": [
+   "workspace.azurehealthcareapis.com",
+   "fhir.azurehealthcareapis.com",
+   "dicom.azurehealthcareapis.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Internet of Things (IoT)",
+  "resource": "Azure IoT Hub",
+  "namespace": "Microsoft.Devices/IotHubs",
+  "subresource": "iotHub",
+  "zones": [
+   "privatelink.azure-devices.net",
+   "privatelink.servicebus.windows.net"
+  ],
+  "forwarders": [
+   "azure-devices.net",
+   "servicebus.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Internet of Things (IoT)",
+  "resource": "Azure IoT Hub Device Provisioning Service",
+  "namespace": "Microsoft.Devices/ProvisioningServices",
+  "subresource": "iotDps",
+  "zones": [
+   "privatelink.azure-devices-provisioning.net"
+  ],
+  "forwarders": [
+   "azure-devices-provisioning.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Internet of Things (IoT)",
+  "resource": "Device Update for IoT Hubs",
+  "namespace": "Microsoft.DeviceUpdate/accounts",
+  "subresource": "DeviceUpdate",
+  "zones": [
+   "privatelink.api.adu.microsoft.com"
+  ],
+  "forwarders": [
+   "api.adu.microsoft.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Internet of Things (IoT)",
+  "resource": "Azure IoT Central",
+  "namespace": "Microsoft.IoTCentral/IoTApps",
+  "subresource": "iotApp",
+  "zones": [
+   "privatelink.azureiotcentral.com",
+   "privatelink.azure-devices.net",
+   "privatelink.servicebus.windows.net",
+   "privatelink.azure-devices-provisioning.net"
+  ],
+  "forwarders": [
+   "azureiotcentral.com",
+   "privatelink.azure-devices.net",
+   "privatelink.servicebus.windows.net",
+   "privatelink.azure-devices-provisioning.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Internet of Things (IoT)",
+  "resource": "Azure Digital Twins",
+  "namespace": "Microsoft.DigitalTwins/digitalTwinsInstances",
+  "subresource": "API",
+  "zones": [
+   "privatelink.digitaltwins.azure.net"
+  ],
+  "forwarders": [
+   "digitaltwins.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Media",
+  "resource": "Azure Media Services",
+  "namespace": "Microsoft.Media/mediaservices",
+  "subresource": "keydelivery liveevent streamingendpoint",
+  "zones": [
+   "privatelink.media.azure.net"
+  ],
+  "forwarders": [
+   "media.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Media",
+  "resource": "Azure AI Video Indexer",
+  "namespace": "Microsoft.VideoIndexer/accounts",
+  "subresource": "account",
+  "zones": [
+   "privatelink.api.videoindexer.ai"
+  ],
+  "forwarders": [
+   "api.videoindexer.ai"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Automation",
+  "namespace": "Microsoft.Automation/automationAccounts",
+  "subresource": "Webhook DSCAndHybridWorker",
+  "zones": [
+   "privatelink.azure-automation.net"
+  ],
+  "forwarders": [
+   "{regionCode}.azure-automation.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Backup",
+  "namespace": "Microsoft.RecoveryServices/vaults",
+  "subresource": "AzureBackup",
+  "zones": [
+   "privatelink.{regionCode}.backup.windowsazure.com",
+   "privatelink.blob.core.windows.net",
+   "privatelink.queue.core.windows.net"
+  ],
+  "forwarders": [
+   "{regionCode}.backup.windowsazure.com",
+   "blob.core.windows.net",
+   "queue.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Backup",
+  "namespace": "Microsoft.RecoveryServices/vaults",
+  "subresource": "AzureBackup_secondary",
+  "zones": [
+   "privatelink.{regionCode}.backup.windowsazure.com",
+   "privatelink.blob.core.windows.net",
+   "privatelink.queue.core.windows.net"
+  ],
+  "forwarders": [
+   "{regionCode}.backup.windowsazure.com",
+   "blob.core.windows.net",
+   "queue.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Site Recovery",
+  "namespace": "Microsoft.RecoveryServices/vaults",
+  "subresource": "AzureSiteRecovery",
+  "zones": [
+   "privatelink.siterecovery.windowsazure.com"
+  ],
+  "forwarders": [
+   "{regionCode}.siterecovery.windowsazure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Monitor",
+  "namespace": "Microsoft.Insights/privateLinkScopes",
+  "subresource": "azuremonitor",
+  "zones": [
+   "privatelink.monitor.azure.com",
+   "privatelink.oms.opinsights.azure.com",
+   "privatelink.ods.opinsights.azure.com",
+   "privatelink.agentsvc.azure-automation.net",
+   "privatelink.blob.core.windows.net"
+  ],
+  "forwarders": [
+   "monitor.azure.com",
+   "oms.opinsights.azure.com",
+   "ods.opinsights.azure.com",
+   "agentsvc.azure-automation.net",
+   "blob.core.windows.net",
+   "services.visualstudio.com",
+   "applicationinsights.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Microsoft Purview",
+  "namespace": "Microsoft.Purview/accounts",
+  "subresource": "account",
+  "zones": [
+   "privatelink.purview.azure.com"
+  ],
+  "forwarders": [
+   "purview.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Microsoft Purview",
+  "namespace": "Microsoft.Purview/accounts",
+  "subresource": "portal",
+  "zones": [
+   "privatelink.purviewstudio.azure.com"
+  ],
+  "forwarders": [
+   "purviewstudio.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Microsoft Purview",
+  "namespace": "Microsoft.Purview/accounts",
+  "subresource": "platform",
+  "zones": [
+   "privatelink.purview-service.microsoft.com"
+  ],
+  "forwarders": [
+   "purview-service.microsoft.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Catalyst",
+  "namespace": "Microsoft.Migrate/migrateProjects",
+  "subresource": "Default",
+  "zones": [
+   "privatelink.prod.migration.windowsazure.com"
+  ],
+  "forwarders": [
+   "prod.migration.windowsazure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Catalyst",
+  "namespace": "Microsoft.Migrate/assessmentProjects",
+  "subresource": "Default",
+  "zones": [
+   "privatelink.prod.migration.windowsazure.com"
+  ],
+  "forwarders": [
+   "prod.migration.windowsazure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Resource Manager",
+  "namespace": "Microsoft.Authorization/resourceManagementPrivateLinks",
+  "subresource": "ResourceManagement",
+  "zones": [
+   "privatelink.azure.com"
+  ],
+  "forwarders": [
+   "azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Managed Grafana",
+  "namespace": "Microsoft.Dashboard/grafana",
+  "subresource": "grafana",
+  "zones": [
+   "privatelink.grafana.azure.com"
+  ],
+  "forwarders": [
+   "grafana.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Management and Governance",
+  "resource": "Azure Managed Prometheus",
+  "namespace": "Microsoft.Monitor/accounts",
+  "subresource": "prometheusMetrics",
+  "zones": [
+   "privatelink.{region}.prometheus.monitor.azure.com"
+  ],
+  "forwarders": [
+   "{region}.prometheus.monitor.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Security",
+  "resource": "Azure Key Vault",
+  "namespace": "Microsoft.KeyVault/vaults",
+  "subresource": "vault",
+  "zones": [
+   "privatelink.vaultcore.azure.net"
+  ],
+  "forwarders": [
+   "vault.azure.net",
+   "vaultcore.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Security",
+  "resource": "Azure Key Vault",
+  "namespace": "Microsoft.KeyVault/managedHSMs",
+  "subresource": "managedhsm",
+  "zones": [
+   "privatelink.managedhsm.azure.net"
+  ],
+  "forwarders": [
+   "managedhsm.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Security",
+  "resource": "Azure App Configuration",
+  "namespace": "Microsoft.AppConfiguration/configurationStores",
+  "subresource": "configurationStores",
+  "zones": [
+   "privatelink.azconfig.io"
+  ],
+  "forwarders": [
+   "azconfig.io"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Security",
+  "resource": "Azure Attestation",
+  "namespace": "Microsoft.Attestation/attestationProviders",
+  "subresource": "standard",
+  "zones": [
+   "privatelink.attest.azure.net"
+  ],
+  "forwarders": [
+   "attest.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "blob blob_secondary",
+  "zones": [
+   "privatelink.blob.core.windows.net"
+  ],
+  "forwarders": [
+   "blob.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "table table_secondary",
+  "zones": [
+   "privatelink.table.core.windows.net"
+  ],
+  "forwarders": [
+   "table.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "queue queue_secondary",
+  "zones": [
+   "privatelink.queue.core.windows.net"
+  ],
+  "forwarders": [
+   "queue.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "file",
+  "zones": [
+   "privatelink.file.core.windows.net"
+  ],
+  "forwarders": [
+   "file.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "web web_secondary",
+  "zones": [
+   "privatelink.web.core.windows.net"
+  ],
+  "forwarders": [
+   "web.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Azure Data Lake File System Gen2",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "dfs dfs_secondary",
+  "zones": [
+   "privatelink.dfs.core.windows.net"
+  ],
+  "forwarders": [
+   "dfs.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Azure File Sync",
+  "namespace": "Microsoft.StorageSync/storageSyncServices",
+  "subresource": "afs",
+  "zones": [
+   "privatelink.afs.azure.net"
+  ],
+  "forwarders": [
+   "afs.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Azure Managed Disks",
+  "namespace": "Microsoft.Compute/diskAccesses",
+  "subresource": "disks",
+  "zones": [
+   "privatelink.blob.core.windows.net"
+  ],
+  "forwarders": [
+   "blob.core.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Azure Elastic SAN",
+  "namespace": "Microsoft.ElasticSan/elasticSans",
+  "subresource": "volumegroup",
+  "zones": [
+   "privatelink.blob.core.windows.net"
+  ],
+  "forwarders": [
+   "blob.storage.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Storage",
+  "resource": "Azure Files",
+  "namespace": "Microsoft.FileShares/fileShares",
+  "subresource": "FileShare",
+  "zones": [
+   "privatelink.file.core.windows.net"
+  ],
+  "forwarders": [
+   "file.storage.azure.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Web",
+  "resource": "Azure Search",
+  "namespace": "Microsoft.Search/searchServices",
+  "subresource": "searchService",
+  "zones": [
+   "privatelink.search.windows.net"
+  ],
+  "forwarders": [
+   "search.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Web",
+  "resource": "Azure Relay",
+  "namespace": "Microsoft.Relay/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.windows.net"
+  ],
+  "forwarders": [
+   "servicebus.windows.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Web",
+  "resource": "Azure Web Apps / Azure Function Apps",
+  "namespace": "Microsoft.Web/sites",
+  "subresource": "sites",
+  "zones": [
+   "privatelink.azurewebsites.net",
+   "scm.privatelink.azurewebsites.net"
+  ],
+  "forwarders": [
+   "azurewebsites.net",
+   "scm.azurewebsites.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Web",
+  "resource": "SignalR",
+  "namespace": "Microsoft.SignalRService/SignalR",
+  "subresource": "signalr",
+  "zones": [
+   "privatelink.service.signalr.net"
+  ],
+  "forwarders": [
+   "service.signalr.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Web",
+  "resource": "Azure Static Web Apps",
+  "namespace": "Microsoft.Web/staticSites",
+  "subresource": "staticSites",
+  "zones": [
+   "privatelink.azurestaticapps.net",
+   "privatelink.{partitionId}.azurestaticapps.net"
+  ],
+  "forwarders": [
+   "azurestaticapps.net",
+   "{partitionId}.azurestaticapps.net"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Web",
+  "resource": "Azure Maps",
+  "namespace": "Microsoft.Maps/accounts",
+  "subresource": "account",
+  "zones": [
+   "privatelink.account.maps.azure.com"
+  ],
+  "forwarders": [
+   "account.maps.azure.com"
+  ]
+ },
+ {
+  "cloud": "Commercial",
+  "category": "Web",
+  "resource": "Azure Web PubSub service",
+  "namespace": "Microsoft.SignalRService/WebPubSub",
+  "subresource": "webpubsub",
+  "zones": [
+   "privatelink.webpubsub.azure.com"
+  ],
+  "forwarders": [
+   "webpubsub.azure.com"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "AI + Machine Learning",
+  "resource": "Foundry Tools",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "subresource": "account",
+  "zones": [
+   "privatelink.cognitiveservices.azure.us"
+  ],
+  "forwarders": [
+   "cognitiveservices.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "AI + Machine Learning",
+  "resource": "Azure Machine Learning",
+  "namespace": "Microsoft.MachineLearningServices/workspaces",
+  "subresource": "amlworkspace",
+  "zones": [
+   "privatelink.api.ml.azure.us",
+   "privatelink.notebooks.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "api.ml.azure.us",
+   "notebooks.usgovcloudapi.net",
+   "instances.ml.azure.us",
+   "aznbcontent.net",
+   "inference.ml.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "AI + Machine Learning",
+  "resource": "Microsoft Power BI",
+  "namespace": "Microsoft.PowerBI/privateLinkServicesForPowerBI",
+  "subresource": "tenant",
+  "zones": [
+   "privatelink.analysis.usgovcloudapi.net",
+   "privatelink.pbidedicated.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "analysis.usgovcloudapi.net",
+   "pbidedicated.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Analytics",
+  "resource": "Azure Event Hubs",
+  "namespace": "Microsoft.EventHub/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "servicebus.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Analytics",
+  "resource": "Azure Synapse Analytics",
+  "namespace": "Microsoft.Synapse/workspaces",
+  "subresource": "Sql",
+  "zones": [
+   "privatelink.sql.azuresynapse.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "sql.azuresynapse.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Analytics",
+  "resource": "Azure Synapse Analytics",
+  "namespace": "Microsoft.Synapse/workspaces",
+  "subresource": "SqlOnDemand",
+  "zones": [
+   "privatelink.sql.azuresynapse.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "{workspaceName}-ondemand.sql.azuresynapse.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Analytics",
+  "resource": "Azure Synapse Analytics",
+  "namespace": "Microsoft.Synapse/workspaces",
+  "subresource": "Dev",
+  "zones": [
+   "privatelink.dev.azuresynapse.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "dev.azuresynapse.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Analytics",
+  "resource": "Azure Synapse Studio",
+  "namespace": "Microsoft.Synapse/privateLinkHubs",
+  "subresource": "Web",
+  "zones": [
+   "privatelink.azuresynapse.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "azuresynapse.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Analytics",
+  "resource": "Azure Data Factory",
+  "namespace": "Microsoft.DataFactory/factories",
+  "subresource": "dataFactory",
+  "zones": [
+   "privatelink.datafactory.azure.us"
+  ],
+  "forwarders": [
+   "datafactory.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Analytics",
+  "resource": "Azure Data Factory",
+  "namespace": "Microsoft.DataFactory/factories",
+  "subresource": "portal",
+  "zones": [
+   "privatelink.adf.azure.us"
+  ],
+  "forwarders": [
+   "adf.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Analytics",
+  "resource": "Azure HDInsight (Microsoft.HDInsight)",
+  "namespace": null,
+  "subresource": "gateway headnode",
+  "zones": [
+   "privatelink.azurehdinsight.us"
+  ],
+  "forwarders": [
+   "azurehdinsight.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Analytics",
+  "resource": "Azure Databricks",
+  "namespace": "Microsoft.Databricks/workspaces",
+  "subresource": "databricks_ui_api browser_authentication",
+  "zones": [
+   "privatelink.databricks.azure.us"
+  ],
+  "forwarders": [
+   "databricks.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Compute",
+  "resource": "Azure Batch",
+  "namespace": "Microsoft.Batch/batchAccounts",
+  "subresource": "batchAccount",
+  "zones": [
+   "privatelink.batch.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "{regionName}.batch.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Compute",
+  "resource": "Azure Batch",
+  "namespace": "Microsoft.Batch/batchAccounts",
+  "subresource": "nodeManagement",
+  "zones": [
+   "privatelink.batch.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "{regionName}.service.batch.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Compute",
+  "resource": "Azure Virtual Desktop",
+  "namespace": "Microsoft.DesktopVirtualization/workspaces",
+  "subresource": "global",
+  "zones": [
+   "privatelink-global.wvd.azure.us"
+  ],
+  "forwarders": [
+   "wvd.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Compute",
+  "resource": "Azure Virtual Desktop",
+  "namespace": "Microsoft.DesktopVirtualization/workspaces Microsoft.DesktopVirtualization/hostpools",
+  "subresource": "feed connection",
+  "zones": [
+   "privatelink.wvd.azure.us"
+  ],
+  "forwarders": [
+   "wvd.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Containers",
+  "resource": "Azure Kubernetes Service - Kubernetes API",
+  "namespace": "Microsoft.ContainerService/managedClusters",
+  "subresource": "management",
+  "zones": [
+   "privatelink.{regionName}.azmk8s.io",
+   "{subzone}.privatelink.{regionName}.azmk8s.io"
+  ],
+  "forwarders": [
+   "{regionName}.azmk8s.io"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Containers",
+  "resource": "Azure Container Registry",
+  "namespace": "Microsoft.ContainerRegistry/registries",
+  "subresource": "registry",
+  "zones": [
+   "privatelink.azurecr.us",
+   "{regionName}.privatelink.azurecr.us"
+  ],
+  "forwarders": [
+   "azurecr.us",
+   "{regionName}.azurecr.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure SQL Database",
+  "namespace": "Microsoft.Sql/servers",
+  "subresource": "sqlServer",
+  "zones": [
+   "privatelink.database.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "database.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure SQL Managed Instance",
+  "namespace": "Microsoft.Sql/managedInstances",
+  "subresource": "managedInstance",
+  "zones": [
+   "privatelink.{dnsPrefix}.database.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "{dnsPrefix}.database.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Sql",
+  "zones": [
+   "privatelink.documents.azure.us"
+  ],
+  "forwarders": [
+   "documents.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "MongoDB",
+  "zones": [
+   "privatelink.mongo.cosmos.azure.us"
+  ],
+  "forwarders": [
+   "mongo.cosmos.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Cassandra",
+  "zones": [
+   "privatelink.cassandra.cosmos.azure.us"
+  ],
+  "forwarders": [
+   "cassandra.cosmos.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Gremlin",
+  "zones": [
+   "privatelink.gremlin.cosmos.azure.us"
+  ],
+  "forwarders": [
+   "gremlin.cosmos.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Table",
+  "zones": [
+   "privatelink.table.cosmos.azure.us"
+  ],
+  "forwarders": [
+   "table.cosmos.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Database for PostgreSQL - Single server",
+  "namespace": "Microsoft.DBforPostgreSQL/servers",
+  "subresource": "postgresqlServer",
+  "zones": [
+   "privatelink.postgres.database.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "postgres.database.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Database for PostgreSQL - Flexible server",
+  "namespace": "Microsoft.DBforPostgreSQL/flexibleServers",
+  "subresource": "postgresqlServer",
+  "zones": [
+   "privatelink.postgres.database.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "postgres.database.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Database for MySQL - Single Server",
+  "namespace": "Microsoft.DBforMySQL/servers",
+  "subresource": "mysqlServer",
+  "zones": [
+   "privatelink.mysql.database.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "mysql.database.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Database for MySQL - Flexible Server",
+  "namespace": "Microsoft.DBforMySQL/flexibleServers",
+  "subresource": "mysqlServer",
+  "zones": [
+   "privatelink.mysql.database.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "mysql.database.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Database for MariaDB",
+  "namespace": "Microsoft.DBforMariaDB/servers",
+  "subresource": "mariadbServer",
+  "zones": [
+   "privatelink.mariadb.database.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "mariadb.database.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Databases",
+  "resource": "Azure Cache for Redis",
+  "namespace": "Microsoft.Cache/Redis",
+  "subresource": "redisCache",
+  "zones": [
+   "privatelink.redis.cache.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "redis.cache.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Integration",
+  "resource": "Azure Service Bus",
+  "namespace": "Microsoft.ServiceBus/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "servicebus.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Integration",
+  "resource": "Azure Event Grid",
+  "namespace": "Microsoft.EventGrid/topics",
+  "subresource": "topic",
+  "zones": [
+   "privatelink.eventgrid.azure.us"
+  ],
+  "forwarders": [
+   "eventgrid.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Integration",
+  "resource": "Azure Event Grid",
+  "namespace": "Microsoft.EventGrid/domains",
+  "subresource": "domain",
+  "zones": [
+   "privatelink.eventgrid.azure.us"
+  ],
+  "forwarders": [
+   "eventgrid.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Integration",
+  "resource": "Azure API Management",
+  "namespace": "Microsoft.ApiManagement/service",
+  "subresource": "Gateway",
+  "zones": [
+   "privatelink.azure-api.us"
+  ],
+  "forwarders": [
+   "azure-api.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Integration",
+  "resource": "Azure Health Data Services",
+  "namespace": "Microsoft.HealthcareApis/workspaces",
+  "subresource": "healthcareworkspace",
+  "zones": [
+   "privatelink.workspace.azurehealthcareapis.us",
+   "privatelink.fhir.azurehealthcareapis.us",
+   "privatelink.dicom.azurehealthcareapis.us"
+  ],
+  "forwarders": [
+   "workspace.azurehealthcareapis.us",
+   "fhir.azurehealthcareapis.us",
+   "dicom.azurehealthcareapis.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Internet of Things (IoT)",
+  "resource": "Azure IoT Hub",
+  "namespace": "Microsoft.Devices/IotHubs",
+  "subresource": "iotHub",
+  "zones": [
+   "privatelink.azure-devices.us",
+   "privatelink.servicebus.windows.us"
+  ],
+  "forwarders": [
+   "azure-devices.us",
+   "servicebus.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Internet of Things (IoT)",
+  "resource": "Azure IoT Hub Device Provisioning Service",
+  "namespace": "Microsoft.Devices/ProvisioningServices",
+  "subresource": "iotDps",
+  "zones": [
+   "privatelink.azure-devices-provisioning.us"
+  ],
+  "forwarders": [
+   "azure-devices-provisioning.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Management and Governance",
+  "resource": "Azure Automation /",
+  "namespace": "Microsoft.Automation/automationAccounts",
+  "subresource": "Webhook DSCAndHybridWorker",
+  "zones": [
+   "privatelink.azure-automation.us"
+  ],
+  "forwarders": [
+   "azure-automation.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Management and Governance",
+  "resource": "Azure Backup",
+  "namespace": "Microsoft.RecoveryServices/vaults",
+  "subresource": "AzureBackup",
+  "zones": [
+   "privatelink.{regionCode}.backup.windowsazure.us"
+  ],
+  "forwarders": [
+   "{regionCode}.backup.windowsazure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Management and Governance",
+  "resource": "Azure Catalyst",
+  "namespace": "Microsoft.Migrate/migrateProjects",
+  "subresource": "Default",
+  "zones": [
+   "privatelink.prod.migration.windowsazure.us"
+  ],
+  "forwarders": [
+   "prod.migration.windowsazure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Management and Governance",
+  "resource": "Azure Catalyst",
+  "namespace": "Microsoft.Migrate/assessmentProjects",
+  "subresource": "Default",
+  "zones": [
+   "privatelink.prod.migration.windowsazure.us"
+  ],
+  "forwarders": [
+   "prod.migration.windowsazure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Management and Governance",
+  "resource": "Azure Site Recovery",
+  "namespace": "Microsoft.RecoveryServices/vaults",
+  "subresource": "AzureSiteRecovery",
+  "zones": [
+   "privatelink.siterecovery.windowsazure.us"
+  ],
+  "forwarders": [
+   "{regionCode}.siterecovery.windowsazure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Management and Governance",
+  "resource": "Azure Monitor",
+  "namespace": "Microsoft.Insights/privateLinkScopes",
+  "subresource": "azuremonitor",
+  "zones": [
+   "privatelink.monitor.azure.us",
+   "privatelink.adx.monitor.azure.us",
+   "privatelink.oms.opinsights.azure.us",
+   "privatelink.ods.opinsights.azure.us",
+   "privatelink.agentsvc.azure-automation.us",
+   "privatelink.blob.core.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "monitor.azure.us",
+   "adx.monitor.azure.us",
+   "oms.opinsights.azure.us",
+   "ods.opinsights.azure.us",
+   "agentsvc.azure-automation.us",
+   "blob.core.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Management and Governance",
+  "resource": "Microsoft Purview (Microsoft.Purview)",
+  "namespace": null,
+  "subresource": "account",
+  "zones": [
+   "privatelink.purview.azure.us"
+  ],
+  "forwarders": [
+   "purview.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Management and Governance",
+  "resource": "Microsoft Purview (Microsoft.Purview)",
+  "namespace": null,
+  "subresource": "portal",
+  "zones": [
+   "privatelink.purviewstudio.azure.us"
+  ],
+  "forwarders": [
+   "purview.azure.com",
+   "purviewstudio.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Security",
+  "resource": "Azure Key Vault",
+  "namespace": "Microsoft.KeyVault/vaults",
+  "subresource": "vault",
+  "zones": [
+   "privatelink.vaultcore.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "vault.usgovcloudapi.net",
+   "vaultcore.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Security",
+  "resource": "Azure App Configuration",
+  "namespace": "Microsoft.AppConfiguration/configurationStores",
+  "subresource": "configurationStores",
+  "zones": [
+   "privatelink.azconfig.azure.us"
+  ],
+  "forwarders": [
+   "azconfig.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "blob blob_secondary",
+  "zones": [
+   "privatelink.blob.core.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "blob.core.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "table table_secondary",
+  "zones": [
+   "privatelink.table.core.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "table.core.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "queue queue_secondary",
+  "zones": [
+   "privatelink.queue.core.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "queue.core.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "file file_secondary",
+  "zones": [
+   "privatelink.file.core.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "file.core.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "web web_secondary",
+  "zones": [
+   "privatelink.web.core.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "web.core.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Storage",
+  "resource": "Azure Data Lake File System Gen2",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "dfs dfs_secondary",
+  "zones": [
+   "privatelink.dfs.core.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "dfs.core.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Web",
+  "resource": "Azure Search",
+  "namespace": "Microsoft.Search/searchServices",
+  "subresource": "searchService",
+  "zones": [
+   "privatelink.search.azure.us"
+  ],
+  "forwarders": [
+   "search.azure.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Web",
+  "resource": "Azure Relay",
+  "namespace": "Microsoft.Relay/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "servicebus.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Web",
+  "resource": "Azure Web Apps / Azure Function Apps",
+  "namespace": "Microsoft.Web/sites",
+  "subresource": "sites",
+  "zones": [
+   "privatelink.azurewebsites.us",
+   "scm.privatelink.azurewebsites.us"
+  ],
+  "forwarders": [
+   "azurewebsites.us",
+   "scm.azurewebsites.us"
+  ]
+ },
+ {
+  "cloud": "Government",
+  "category": "Web",
+  "resource": "Azure Event Hubs",
+  "namespace": "Microsoft.EventHub/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.usgovcloudapi.net"
+  ],
+  "forwarders": [
+   "servicebus.usgovcloudapi.net"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "AI + Machine Learning",
+  "resource": "Azure Machine Learning",
+  "namespace": "Microsoft.MachineLearningServices/workspaces",
+  "subresource": "amlworkspace",
+  "zones": [
+   "privatelink.api.ml.azure.cn",
+   "privatelink.notebooks.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "api.ml.azure.cn",
+   "notebooks.chinacloudapi.cn",
+   "instances.azureml.cn",
+   "aznbcontent.net",
+   "inference.ml.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Analytics",
+  "resource": "Azure Data Factory",
+  "namespace": "Microsoft.DataFactory/factories",
+  "subresource": "dataFactory",
+  "zones": [
+   "privatelink.datafactory.azure.cn"
+  ],
+  "forwarders": [
+   "datafactory.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Analytics",
+  "resource": "Azure Data Factory",
+  "namespace": "Microsoft.DataFactory/factories",
+  "subresource": "portal",
+  "zones": [
+   "privatelink.adf.azure.cn"
+  ],
+  "forwarders": [
+   "adf.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Analytics",
+  "resource": "Azure HDInsight (Microsoft.HDInsight)",
+  "namespace": null,
+  "subresource": "gateway headnode",
+  "zones": [
+   "privatelink.azurehdinsight.cn"
+  ],
+  "forwarders": [
+   "azurehdinsight.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Analytics",
+  "resource": "Azure Data Explorer",
+  "namespace": "Microsoft.Kusto/Clusters",
+  "subresource": "cluster",
+  "zones": [
+   "privatelink.{regionName}.kusto.windows.cn"
+  ],
+  "forwarders": [
+   "{regionName}.kusto.windows.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Compute",
+  "resource": "Azure Batch",
+  "namespace": "Microsoft.Batch/batchAccounts",
+  "subresource": "batchAccount",
+  "zones": [
+   "privatelink.batch.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "{region}.batch.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Compute",
+  "resource": "Azure Batch",
+  "namespace": "Microsoft.Batch/batchAccounts",
+  "subresource": "nodeManagement",
+  "zones": [
+   "privatelink.batch.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "{region}.service.batch.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Compute",
+  "resource": "Azure Virtual Desktop",
+  "namespace": "Microsoft.DesktopVirtualization/workspaces",
+  "subresource": "global",
+  "zones": [
+   "privatelink-global.wvd.azure.cn"
+  ],
+  "forwarders": [
+   "wvd.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Compute",
+  "resource": "Azure Virtual Desktop",
+  "namespace": "Microsoft.DesktopVirtualization/workspaces and Microsoft.DesktopVirtualization/hostpools",
+  "subresource": "feed connection",
+  "zones": [
+   "privatelink.wvd.azure.cn"
+  ],
+  "forwarders": [
+   "wvd.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure SQL Database",
+  "namespace": "Microsoft.Sql/servers",
+  "subresource": "sqlServer",
+  "zones": [
+   "privatelink.database.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "database.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Sql",
+  "zones": [
+   "privatelink.documents.azure.cn"
+  ],
+  "forwarders": [
+   "documents.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "MongoDB",
+  "zones": [
+   "privatelink.mongo.cosmos.azure.cn"
+  ],
+  "forwarders": [
+   "mongo.cosmos.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Cassandra",
+  "zones": [
+   "privatelink.cassandra.cosmos.azure.cn"
+  ],
+  "forwarders": [
+   "cassandra.cosmos.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Gremlin",
+  "zones": [
+   "privatelink.gremlin.cosmos.azure.cn"
+  ],
+  "forwarders": [
+   "gremlin.cosmos.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Cosmos DB",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "subresource": "Table",
+  "zones": [
+   "privatelink.table.cosmos.azure.cn"
+  ],
+  "forwarders": [
+   "table.cosmos.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Database for PostgreSQL - Single server",
+  "namespace": "Microsoft.DBforPostgreSQL/servers",
+  "subresource": "postgresqlServer",
+  "zones": [
+   "privatelink.postgres.database.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "postgres.database.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Database for PostgreSQL - Flexible server",
+  "namespace": "Microsoft.DBforPostgreSQL/flexibleServers",
+  "subresource": "postgresqlServer",
+  "zones": [
+   "privatelink.postgres.database.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "postgres.database.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Database for MySQL - Single Server",
+  "namespace": "Microsoft.DBforMySQL/servers",
+  "subresource": "mysqlServer",
+  "zones": [
+   "privatelink.mysql.database.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "mysql.database.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Database for MySQL - Flexible Server",
+  "namespace": "Microsoft.DBforMySQL/flexibleServers",
+  "subresource": "mysqlServer",
+  "zones": [
+   "privatelink.mysql.database.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "mysql.database.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Database for MariaDB",
+  "namespace": "Microsoft.DBforMariaDB/servers",
+  "subresource": "mariadbServer",
+  "zones": [
+   "privatelink.mariadb.database.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "mariadb.database.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Databases",
+  "resource": "Azure Cache for Redis",
+  "namespace": "Microsoft.Cache/Redis",
+  "subresource": "redisCache",
+  "zones": [
+   "privatelink.redis.cache.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "redis.cache.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Integration",
+  "resource": "Azure Service Bus",
+  "namespace": "Microsoft.ServiceBus/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "servicebus.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Internet of Things (IoT)",
+  "resource": "Azure IoT Hub",
+  "namespace": "Microsoft.Devices/IotHubs",
+  "subresource": "iotHub",
+  "zones": [
+   "privatelink.azure-devices.cn",
+   "privatelink.servicebus.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "azure-devices.cn",
+   "servicebus.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Internet of Things (IoT)",
+  "resource": "Azure IoT Hub Device Provisioning Service",
+  "namespace": "Microsoft.Devices/ProvisioningServices",
+  "subresource": "iotDps",
+  "zones": [
+   "privatelink.azure-devices-provisioning.cn"
+  ],
+  "forwarders": [
+   "azure-devices-provisioning.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Management and Governance",
+  "resource": "Azure Automation /",
+  "namespace": "Microsoft.Automation/automationAccounts",
+  "subresource": "Webhook DSCAndHybridWorker",
+  "zones": [
+   "privatelink.azure-automation.cn"
+  ],
+  "forwarders": [
+   "azure-automation.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Security",
+  "resource": "Azure Key Vault",
+  "namespace": "Microsoft.KeyVault/vaults",
+  "subresource": "vault",
+  "zones": [
+   "privatelink.vaultcore.azure.cn"
+  ],
+  "forwarders": [
+   "vaultcore.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "blob blob_secondary",
+  "zones": [
+   "privatelink.blob.core.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "blob.core.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "table table_secondary",
+  "zones": [
+   "privatelink.table.core.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "table.core.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "queue queue_secondary",
+  "zones": [
+   "privatelink.queue.core.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "queue.core.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "file file_secondary",
+  "zones": [
+   "privatelink.file.core.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "file.core.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "web web_secondary",
+  "zones": [
+   "privatelink.web.core.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "web.core.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Storage",
+  "resource": "Azure Data Lake File System Gen2",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "subresource": "dfs dfs_secondary",
+  "zones": [
+   "privatelink.dfs.core.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "dfs.core.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Storage",
+  "resource": "Azure File Sync",
+  "namespace": "Microsoft.StorageSync/storageSyncServices",
+  "subresource": "afs",
+  "zones": [
+   "privatelink.afs.azure.cn"
+  ],
+  "forwarders": [
+   "afs.azure.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Web",
+  "resource": "Azure Event Hubs",
+  "namespace": "Microsoft.EventHub/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "servicebus.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Web",
+  "resource": "Azure Relay",
+  "namespace": "Microsoft.Relay/namespaces",
+  "subresource": "namespace",
+  "zones": [
+   "privatelink.servicebus.chinacloudapi.cn"
+  ],
+  "forwarders": [
+   "servicebus.chinacloudapi.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Web",
+  "resource": "Azure Web Apps",
+  "namespace": "Microsoft.Web/sites",
+  "subresource": "sites",
+  "zones": [
+   "privatelink.chinacloudsites.cn"
+  ],
+  "forwarders": [
+   "chinacloudsites.cn"
+  ]
+ },
+ {
+  "cloud": "China",
+  "category": "Web",
+  "resource": "SignalR",
+  "namespace": "Microsoft.SignalRService/SignalR",
+  "subresource": "signalR",
+  "zones": [
+   "privatelink.signalr.azure.cn"
+  ],
+  "forwarders": [
+   "service.signalr.azure.cn"
+  ]
+ }
+]

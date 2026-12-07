@@ -1,0 +1,1535 @@
+[
+ {
+  "category": "AI + machine learning",
+  "resource": "AI Search",
+  "namespace": "Microsoft.Search/searchServices",
+  "kind": null,
+  "abbreviation": "srch"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Foundry Tools (multi-service account)",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "CognitiveServices",
+  "abbreviation": "ais"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Foundry account",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "AIServices",
+  "abbreviation": "aif"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Foundry account project",
+  "namespace": "Microsoft.CognitiveServices/accounts/projects",
+  "kind": null,
+  "abbreviation": "proj"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Foundry hub",
+  "namespace": "Microsoft.MachineLearningServices/workspaces",
+  "kind": "Hub",
+  "abbreviation": "hub"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Foundry hub project",
+  "namespace": "Microsoft.MachineLearningServices/workspaces",
+  "kind": "Project",
+  "abbreviation": "proj"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Azure AI Video Indexer",
+  "namespace": "Microsoft.VideoIndexer/accounts",
+  "kind": null,
+  "abbreviation": "avi"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Azure Machine Learning workspace",
+  "namespace": "Microsoft.MachineLearningServices/workspaces",
+  "kind": null,
+  "abbreviation": "mlw"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Azure OpenAI Service",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "OpenAI",
+  "abbreviation": "oai"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Bot service",
+  "namespace": "Microsoft.BotService/botServices",
+  "kind": "azurebot",
+  "abbreviation": "bot"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Computer vision",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "ComputerVision",
+  "abbreviation": "cv"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Content moderator",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "ContentModerator",
+  "abbreviation": "cm"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Content safety",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "ContentSafety",
+  "abbreviation": "cs"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Custom vision (prediction)",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "CustomVision.Prediction",
+  "abbreviation": "cstv"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Custom vision (training)",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "CustomVision.Training",
+  "abbreviation": "cstvt"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Document intelligence",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "FormRecognizer",
+  "abbreviation": "di"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Face API",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "Face",
+  "abbreviation": "face"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Health Insights",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "HealthInsights",
+  "abbreviation": "hi"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Immersive reader",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "ImmersiveReader",
+  "abbreviation": "ir"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Language service",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "TextAnalytics",
+  "abbreviation": "lang"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Speech service",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "SpeechServices",
+  "abbreviation": "spch"
+ },
+ {
+  "category": "AI + machine learning",
+  "resource": "Translator",
+  "namespace": "Microsoft.CognitiveServices/accounts",
+  "kind": "TextTranslation",
+  "abbreviation": "trsl"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Analysis Services server",
+  "namespace": "Microsoft.AnalysisServices/servers",
+  "kind": null,
+  "abbreviation": "as"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Databricks Access Connector",
+  "namespace": "Microsoft.Databricks/workspaces/accessConnectors",
+  "kind": null,
+  "abbreviation": "dbac"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Databricks workspace",
+  "namespace": "Microsoft.Databricks/workspaces",
+  "kind": null,
+  "abbreviation": "dbw"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Data Explorer cluster",
+  "namespace": "Microsoft.Kusto/clusters",
+  "kind": null,
+  "abbreviation": "dec"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Data Explorer cluster database",
+  "namespace": "Microsoft.Kusto/clusters/databases",
+  "kind": null,
+  "abbreviation": "dedb"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Data Factory",
+  "namespace": "Microsoft.DataFactory/factories",
+  "kind": null,
+  "abbreviation": "adf"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Digital Twin instance",
+  "namespace": "Microsoft.DigitalTwins/digitalTwinsInstances",
+  "kind": null,
+  "abbreviation": "dt"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Stream Analytics",
+  "namespace": "Microsoft.StreamAnalytics/cluster",
+  "kind": null,
+  "abbreviation": "asa"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Synapse Analytics private link hub",
+  "namespace": "Microsoft.Synapse/privateLinkHubs",
+  "kind": null,
+  "abbreviation": "synplh"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Synapse Analytics SQL Dedicated Pool",
+  "namespace": "Microsoft.Synapse/workspaces/sqlPools",
+  "kind": null,
+  "abbreviation": "syndp"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Synapse Analytics Spark Pool",
+  "namespace": "Microsoft.Synapse/workspaces/bigDataPools",
+  "kind": null,
+  "abbreviation": "synsp"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Azure Synapse Analytics workspaces",
+  "namespace": "Microsoft.Synapse/workspaces",
+  "kind": null,
+  "abbreviation": "synw"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Data Lake Store account",
+  "namespace": "Microsoft.DataLakeStore/accounts",
+  "kind": null,
+  "abbreviation": "dls"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Event Hubs namespace",
+  "namespace": "Microsoft.EventHub/namespaces",
+  "kind": null,
+  "abbreviation": "evhns"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Event hub",
+  "namespace": "Microsoft.EventHub/namespaces/eventHubs",
+  "kind": null,
+  "abbreviation": "evh"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Event hub consumer group",
+  "namespace": "Microsoft.EventHub/namespaces/eventhubs/consumerGroups",
+  "kind": null,
+  "abbreviation": "evhcg"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Event Grid domain",
+  "namespace": "Microsoft.EventGrid/domains",
+  "kind": null,
+  "abbreviation": "evgd"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Event Grid namespace",
+  "namespace": "Microsoft.EventGrid/namespaces",
+  "kind": null,
+  "abbreviation": "evgns"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Event Grid subscriptions",
+  "namespace": "Microsoft.EventGrid/eventSubscriptions",
+  "kind": null,
+  "abbreviation": "evgs"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Event Grid topic",
+  "namespace": "Microsoft.EventGrid/domains/topics",
+  "kind": null,
+  "abbreviation": "evgt"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Event Grid system topic",
+  "namespace": "Microsoft.EventGrid/systemTopics",
+  "kind": null,
+  "abbreviation": "egst"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Fabric Capacity",
+  "namespace": "Microsoft.Fabric/capacities",
+  "kind": null,
+  "abbreviation": "fc"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "HDInsight - Hadoop cluster",
+  "namespace": "Microsoft.HDInsight/clusters",
+  "kind": null,
+  "abbreviation": "hadoop"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "HDInsight - HBase cluster",
+  "namespace": "Microsoft.HDInsight/clusters",
+  "kind": null,
+  "abbreviation": "hbase"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "HDInsight - Kafka cluster",
+  "namespace": "Microsoft.HDInsight/clusters",
+  "kind": null,
+  "abbreviation": "kafka"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "HDInsight - Spark cluster",
+  "namespace": "Microsoft.HDInsight/clusters",
+  "kind": null,
+  "abbreviation": "spark"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "HDInsight - Storm cluster",
+  "namespace": "Microsoft.HDInsight/clusters",
+  "kind": null,
+  "abbreviation": "storm"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "HDInsight - ML Services cluster",
+  "namespace": "Microsoft.HDInsight/clusters",
+  "kind": null,
+  "abbreviation": "mls"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "IoT hub",
+  "namespace": "Microsoft.Devices/IotHubs",
+  "kind": null,
+  "abbreviation": "iot"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Provisioning services",
+  "namespace": "Microsoft.Devices/provisioningServices",
+  "kind": null,
+  "abbreviation": "provs"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Provisioning services certificate",
+  "namespace": "Microsoft.Devices/provisioningServices/certificates",
+  "kind": null,
+  "abbreviation": "pcert"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Power BI Embedded",
+  "namespace": "Microsoft.PowerBIDedicated/capacities",
+  "kind": null,
+  "abbreviation": "pbi"
+ },
+ {
+  "category": "Analytics and IoT",
+  "resource": "Time Series Insights environment",
+  "namespace": "Microsoft.TimeSeriesInsights/environments",
+  "kind": null,
+  "abbreviation": "tsi"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "App Service environment",
+  "namespace": "Microsoft.Web/hostingEnvironments",
+  "kind": null,
+  "abbreviation": "ase"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "App Service plan",
+  "namespace": "Microsoft.Web/serverFarms",
+  "kind": null,
+  "abbreviation": "asp"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Azure Load Testing instance",
+  "namespace": "Microsoft.LoadTestService/loadTests",
+  "kind": null,
+  "abbreviation": "lt"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Availability set",
+  "namespace": "Microsoft.Compute/availabilitySets",
+  "kind": null,
+  "abbreviation": "avail"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Azure Arc enabled server",
+  "namespace": "Microsoft.HybridCompute/machines",
+  "kind": null,
+  "abbreviation": "arcs"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Azure Arc enabled Kubernetes cluster",
+  "namespace": "Microsoft.Kubernetes/connectedClusters",
+  "kind": null,
+  "abbreviation": "arck"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Azure Arc private link scope",
+  "namespace": "Microsoft.HybridCompute/privateLinkScopes",
+  "kind": null,
+  "abbreviation": "pls"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Azure Arc gateway",
+  "namespace": "Microsoft.HybridCompute/gateways",
+  "kind": null,
+  "abbreviation": "arcgw"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Batch accounts",
+  "namespace": "Microsoft.Batch/batchAccounts",
+  "kind": null,
+  "abbreviation": "ba"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Cloud service",
+  "namespace": "Microsoft.Compute/cloudServices",
+  "kind": null,
+  "abbreviation": "cld"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Communication Services",
+  "namespace": "Microsoft.Communication/communicationServices",
+  "kind": null,
+  "abbreviation": "acs"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Disk encryption set",
+  "namespace": "Microsoft.Compute/diskEncryptionSets",
+  "kind": null,
+  "abbreviation": "des"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Function app",
+  "namespace": "Microsoft.Web/sites",
+  "kind": null,
+  "abbreviation": "func"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Gallery",
+  "namespace": "Microsoft.Compute/galleries",
+  "kind": null,
+  "abbreviation": "gal"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Hosting environment",
+  "namespace": "Microsoft.Web/hostingEnvironments",
+  "kind": null,
+  "abbreviation": "host"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Image template",
+  "namespace": "Microsoft.VirtualMachineImages/imageTemplates",
+  "kind": null,
+  "abbreviation": "it"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Managed disk (OS)",
+  "namespace": "Microsoft.Compute/disks",
+  "kind": null,
+  "abbreviation": "osdisk"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Managed disk (data)",
+  "namespace": "Microsoft.Compute/disks",
+  "kind": null,
+  "abbreviation": "disk"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Notification Hubs",
+  "namespace": "Microsoft.NotificationHubs/namespaces/notificationHubs",
+  "kind": null,
+  "abbreviation": "ntf"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Notification Hubs namespace",
+  "namespace": "Microsoft.NotificationHubs/namespaces",
+  "kind": null,
+  "abbreviation": "ntfns"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Proximity placement group",
+  "namespace": "Microsoft.Compute/proximityPlacementGroups",
+  "kind": null,
+  "abbreviation": "ppg"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Restore point collection",
+  "namespace": "Microsoft.Compute/restorePointCollections",
+  "kind": null,
+  "abbreviation": "rpc"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Snapshot",
+  "namespace": "Microsoft.Compute/snapshots",
+  "kind": null,
+  "abbreviation": "snap"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Static web app",
+  "namespace": "Microsoft.Web/staticSites",
+  "kind": null,
+  "abbreviation": "stapp"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Virtual machine",
+  "namespace": "Microsoft.Compute/virtualMachines",
+  "kind": null,
+  "abbreviation": "vm"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Virtual machine scale set",
+  "namespace": "Microsoft.Compute/virtualMachineScaleSets",
+  "kind": null,
+  "abbreviation": "vmss"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Virtual machine maintenance configuration",
+  "namespace": "Microsoft.Maintenance/maintenanceConfigurations",
+  "kind": null,
+  "abbreviation": "mc"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "VM storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "kind": null,
+  "abbreviation": "stvm"
+ },
+ {
+  "category": "Compute and web",
+  "resource": "Web app",
+  "namespace": "Microsoft.Web/sites",
+  "kind": null,
+  "abbreviation": "app"
+ },
+ {
+  "category": "Containers",
+  "resource": "AKS cluster",
+  "namespace": "Microsoft.ContainerService/managedClusters",
+  "kind": null,
+  "abbreviation": "aks"
+ },
+ {
+  "category": "Containers",
+  "resource": "AKS system node pool",
+  "namespace": "Microsoft.ContainerService/managedClusters/agentPools",
+  "kind": null,
+  "abbreviation": "npsystem"
+ },
+ {
+  "category": "Containers",
+  "resource": "AKS user node pool",
+  "namespace": "Microsoft.ContainerService/managedClusters/agentPools",
+  "kind": null,
+  "abbreviation": "np"
+ },
+ {
+  "category": "Containers",
+  "resource": "AKS Fleet manager",
+  "namespace": "Microsoft.ContainerService/fleets",
+  "kind": null,
+  "abbreviation": "fleet"
+ },
+ {
+  "category": "Containers",
+  "resource": "Container apps",
+  "namespace": "Microsoft.App/containerApps",
+  "kind": null,
+  "abbreviation": "ca"
+ },
+ {
+  "category": "Containers",
+  "resource": "Container apps environment",
+  "namespace": "Microsoft.App/managedEnvironments",
+  "kind": null,
+  "abbreviation": "cae"
+ },
+ {
+  "category": "Containers",
+  "resource": "Container apps job",
+  "namespace": "Microsoft.App/jobs",
+  "kind": null,
+  "abbreviation": "caj"
+ },
+ {
+  "category": "Containers",
+  "resource": "Container registry",
+  "namespace": "Microsoft.ContainerRegistry/registries",
+  "kind": null,
+  "abbreviation": "cr"
+ },
+ {
+  "category": "Containers",
+  "resource": "Container instance",
+  "namespace": "Microsoft.ContainerInstance/containerGroups",
+  "kind": null,
+  "abbreviation": "ci"
+ },
+ {
+  "category": "Containers",
+  "resource": "Service Fabric cluster",
+  "namespace": "Microsoft.ServiceFabric/clusters",
+  "kind": null,
+  "abbreviation": "sf"
+ },
+ {
+  "category": "Containers",
+  "resource": "Service Fabric managed cluster",
+  "namespace": "Microsoft.ServiceFabric/managedClusters",
+  "kind": null,
+  "abbreviation": "sfmc"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure Cosmos DB database",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts/sqlDatabases",
+  "kind": null,
+  "abbreviation": "cosmos"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure Cosmos DB for Apache Cassandra account",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "kind": null,
+  "abbreviation": "coscas"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure Cosmos DB for MongoDB account",
+  "namespace": "Microsoft.DocumentDB/databaseAccounts",
+  "kind": null,
+  "abbreviation": "cosmon"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure Cosmos DB for NoSQL account",
+  "namespace": "Microsoft.DocumentDb/databaseAccounts",
+  "kind": null,
+  "abbreviation": "cosno"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure Cosmos DB for Table account",
+  "namespace": "Microsoft.DocumentDb/databaseAccounts",
+  "kind": null,
+  "abbreviation": "costab"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure Cosmos DB for Apache Gremlin account",
+  "namespace": "Microsoft.DocumentDb/databaseAccounts",
+  "kind": null,
+  "abbreviation": "cosgrm"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure Cosmos DB PostgreSQL cluster",
+  "namespace": "Microsoft.DBforPostgreSQL/serverGroupsv2",
+  "kind": null,
+  "abbreviation": "cospos"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure Managed Redis",
+  "namespace": "Microsoft.Cache/RedisEnterprise",
+  "kind": null,
+  "abbreviation": "amr"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure SQL Database server",
+  "namespace": "Microsoft.Sql/servers",
+  "kind": null,
+  "abbreviation": "sql"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure SQL database",
+  "namespace": "Microsoft.Sql/servers/databases",
+  "kind": null,
+  "abbreviation": "sqldb"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure SQL Elastic Job agent",
+  "namespace": "Microsoft.Sql/servers/jobAgents",
+  "kind": null,
+  "abbreviation": "sqlja"
+ },
+ {
+  "category": "Databases",
+  "resource": "Azure SQL Elastic Pool",
+  "namespace": "Microsoft.Sql/servers/elasticpool",
+  "kind": null,
+  "abbreviation": "sqlep"
+ },
+ {
+  "category": "Databases",
+  "resource": "MySQL database",
+  "namespace": "Microsoft.DBforMySQL/servers",
+  "kind": null,
+  "abbreviation": "mysql"
+ },
+ {
+  "category": "Databases",
+  "resource": "PostgreSQL flexible server",
+  "namespace": "Microsoft.DBforPostgreSQL/flexibleServers",
+  "kind": null,
+  "abbreviation": "pgsql"
+ },
+ {
+  "category": "Databases",
+  "resource": "SQL Managed Instance",
+  "namespace": "Microsoft.Sql/managedInstances",
+  "kind": null,
+  "abbreviation": "sqlmi"
+ },
+ {
+  "category": "Developer tools",
+  "resource": "App Configuration store",
+  "namespace": "Microsoft.AppConfiguration/configurationStores",
+  "kind": null,
+  "abbreviation": "appcs"
+ },
+ {
+  "category": "Developer tools",
+  "resource": "Maps account",
+  "namespace": "Microsoft.Maps/accounts",
+  "kind": null,
+  "abbreviation": "map"
+ },
+ {
+  "category": "Developer tools",
+  "resource": "SignalR",
+  "namespace": "Microsoft.SignalRService/SignalR",
+  "kind": null,
+  "abbreviation": "sigr"
+ },
+ {
+  "category": "Developer tools",
+  "resource": "WebPubSub",
+  "namespace": "Microsoft.SignalRService/webPubSub",
+  "kind": null,
+  "abbreviation": "wps"
+ },
+ {
+  "category": "DevOps",
+  "resource": "Azure Managed Grafana",
+  "namespace": "Microsoft.Dashboard/grafana",
+  "kind": null,
+  "abbreviation": "amg"
+ },
+ {
+  "category": "DevOps",
+  "resource": "Managed DevOps Pools",
+  "namespace": "Microsoft.DevOpsInfrastructure/pools",
+  "kind": null,
+  "abbreviation": "mdp"
+ },
+ {
+  "category": "Integration",
+  "resource": "API management service instance",
+  "namespace": "Microsoft.ApiManagement/service",
+  "kind": null,
+  "abbreviation": "apim"
+ },
+ {
+  "category": "Integration",
+  "resource": "Integration account",
+  "namespace": "Microsoft.Logic/integrationAccounts",
+  "kind": null,
+  "abbreviation": "ia"
+ },
+ {
+  "category": "Integration",
+  "resource": "Logic app",
+  "namespace": "Microsoft.Logic/workflows",
+  "kind": null,
+  "abbreviation": "logic"
+ },
+ {
+  "category": "Integration",
+  "resource": "Service Bus namespace",
+  "namespace": "Microsoft.ServiceBus/namespaces",
+  "kind": null,
+  "abbreviation": "sbns"
+ },
+ {
+  "category": "Integration",
+  "resource": "Service Bus queue",
+  "namespace": "Microsoft.ServiceBus/namespaces/queues",
+  "kind": null,
+  "abbreviation": "sbq"
+ },
+ {
+  "category": "Integration",
+  "resource": "Service Bus topic",
+  "namespace": "Microsoft.ServiceBus/namespaces/topics",
+  "kind": null,
+  "abbreviation": "sbt"
+ },
+ {
+  "category": "Integration",
+  "resource": "Service Bus topic subscription",
+  "namespace": "Microsoft.ServiceBus/namespaces/topics/subscriptions",
+  "kind": null,
+  "abbreviation": "sbts"
+ },
+ {
+  "category": "Integration",
+  "resource": "Service Bus topic subscription filter",
+  "namespace": "Microsoft.ServiceBus/namespaces/topics/subscriptions/rules",
+  "kind": null,
+  "abbreviation": "sbtsf"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Automation account",
+  "namespace": "Microsoft.Automation/automationAccounts",
+  "kind": null,
+  "abbreviation": "aa"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Azure Policy definition",
+  "namespace": "Microsoft.Authorization/policyDefinitions",
+  "kind": null,
+  "abbreviation": "<*descriptive*>"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Application Insights",
+  "namespace": "Microsoft.Insights/components",
+  "kind": null,
+  "abbreviation": "appi"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Azure Monitor action group",
+  "namespace": "Microsoft.Insights/actionGroups",
+  "kind": null,
+  "abbreviation": "ag"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Azure Monitor data collection rule",
+  "namespace": "Microsoft.Insights/dataCollectionRules",
+  "kind": null,
+  "abbreviation": "dcr"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Azure Monitor alert processing rule",
+  "namespace": "Microsoft.AlertsManagement/actionRules",
+  "kind": null,
+  "abbreviation": "apr"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Azure Monitor Private Link Scope",
+  "namespace": "Microsoft.Insights/privateLinkScopes",
+  "kind": null,
+  "abbreviation": "ampls"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Data collection endpoint",
+  "namespace": "Microsoft.Insights/dataCollectionEndpoints",
+  "kind": null,
+  "abbreviation": "dce"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Deployment scripts",
+  "namespace": "Microsoft.Resources/deploymentScripts",
+  "kind": null,
+  "abbreviation": "script"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Log Analytics dedicated cluster",
+  "namespace": "Microsoft.OperationalInsights/clusters",
+  "kind": null,
+  "abbreviation": "lac"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Log Analytics workspace",
+  "namespace": "Microsoft.OperationalInsights/workspaces",
+  "kind": null,
+  "abbreviation": "log"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Log Analytics query packs",
+  "namespace": "Microsoft.OperationalInsights/querypacks",
+  "kind": null,
+  "abbreviation": "pack"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Management group",
+  "namespace": "Microsoft.Management/managementGroups",
+  "kind": null,
+  "abbreviation": "mg"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Microsoft Purview instance",
+  "namespace": "Microsoft.Purview/accounts",
+  "kind": null,
+  "abbreviation": "pview"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Resource group",
+  "namespace": "Microsoft.Resources/resourceGroups",
+  "kind": null,
+  "abbreviation": "rg"
+ },
+ {
+  "category": "Management and governance",
+  "resource": "Template specs name",
+  "namespace": "Microsoft.Resources/templateSpecs",
+  "kind": null,
+  "abbreviation": "ts"
+ },
+ {
+  "category": "Migration",
+  "resource": "Azure Migrate project",
+  "namespace": "Microsoft.Migrate/assessmentProjects",
+  "kind": null,
+  "abbreviation": "migr"
+ },
+ {
+  "category": "Migration",
+  "resource": "Database Migration Service instance",
+  "namespace": "Microsoft.DataMigration/services",
+  "kind": null,
+  "abbreviation": "dms"
+ },
+ {
+  "category": "Migration",
+  "resource": "Recovery Services vault",
+  "namespace": "Microsoft.RecoveryServices/vaults",
+  "kind": null,
+  "abbreviation": "rsv"
+ },
+ {
+  "category": "Networking",
+  "resource": "Application gateway",
+  "namespace": "Microsoft.Network/applicationGateways",
+  "kind": null,
+  "abbreviation": "agw"
+ },
+ {
+  "category": "Networking",
+  "resource": "Application security group (ASG)",
+  "namespace": "Microsoft.Network/applicationSecurityGroups",
+  "kind": null,
+  "abbreviation": "asg"
+ },
+ {
+  "category": "Networking",
+  "resource": "Azure Enclave community",
+  "namespace": "Microsoft.Mission/communities",
+  "kind": null,
+  "abbreviation": "cmt"
+ },
+ {
+  "category": "Networking",
+  "resource": "Azure Enclave community endpoint",
+  "namespace": "Microsoft.Mission/communities/communityEndpoints",
+  "kind": null,
+  "abbreviation": "ce"
+ },
+ {
+  "category": "Networking",
+  "resource": "Azure Enclave dedicated hub",
+  "namespace": "Microsoft.Mission/communities/dedicatedHubs",
+  "kind": null,
+  "abbreviation": "dh"
+ },
+ {
+  "category": "Networking",
+  "resource": "Azure Enclave transit hubs",
+  "namespace": "Microsoft.Mission/communities/transitHubs",
+  "kind": null,
+  "abbreviation": "th"
+ },
+ {
+  "category": "Networking",
+  "resource": "Azure Enclave enclave",
+  "namespace": "Microsoft.Mission/virtualEnclaves",
+  "kind": null,
+  "abbreviation": "ve"
+ },
+ {
+  "category": "Networking",
+  "resource": "Azure Enclave enclave endpoints",
+  "namespace": "Microsoft.Mission/virtualEnclaves/enclaveEndpoints",
+  "kind": null,
+  "abbreviation": "ee"
+ },
+ {
+  "category": "Networking",
+  "resource": "Azure Enclave enclave connections",
+  "namespace": "Microsoft.Mission/enclaveConnections",
+  "kind": null,
+  "abbreviation": "ec"
+ },
+ {
+  "category": "Networking",
+  "resource": "Azure Enclave workloads",
+  "namespace": "Microsoft.Mission/virtualEnclaves/workloads",
+  "kind": null,
+  "abbreviation": "wl"
+ },
+ {
+  "category": "Networking",
+  "resource": "CDN profile",
+  "namespace": "Microsoft.Cdn/profiles",
+  "kind": null,
+  "abbreviation": "cdnp"
+ },
+ {
+  "category": "Networking",
+  "resource": "CDN endpoint",
+  "namespace": "Microsoft.Cdn/profiles/endpoints",
+  "kind": null,
+  "abbreviation": "cdne"
+ },
+ {
+  "category": "Networking",
+  "resource": "Connections",
+  "namespace": "Microsoft.Network/connections",
+  "kind": null,
+  "abbreviation": "con"
+ },
+ {
+  "category": "Networking",
+  "resource": "DNS",
+  "namespace": "Microsoft.Network/dnsZones",
+  "kind": null,
+  "abbreviation": "\\<*DNS domain name*>"
+ },
+ {
+  "category": "Networking",
+  "resource": "DNS forwarding ruleset",
+  "namespace": "Microsoft.Network/dnsForwardingRulesets",
+  "kind": null,
+  "abbreviation": "dnsfrs"
+ },
+ {
+  "category": "Networking",
+  "resource": "DNS private resolver",
+  "namespace": "Microsoft.Network/dnsResolvers",
+  "kind": null,
+  "abbreviation": "dnspr"
+ },
+ {
+  "category": "Networking",
+  "resource": "DNS private resolver inbound endpoint",
+  "namespace": "Microsoft.Network/dnsResolvers/inboundEndpoints",
+  "kind": null,
+  "abbreviation": "in"
+ },
+ {
+  "category": "Networking",
+  "resource": "DNS private resolver outbound endpoint",
+  "namespace": "Microsoft.Network/dnsResolvers/outboundEndpoints",
+  "kind": null,
+  "abbreviation": "out"
+ },
+ {
+  "category": "Networking",
+  "resource": "DNS zone",
+  "namespace": "Microsoft.Network/privateDnsZones",
+  "kind": null,
+  "abbreviation": "\\<*DNS domain name*>"
+ },
+ {
+  "category": "Networking",
+  "resource": "Firewall",
+  "namespace": "Microsoft.Network/azureFirewalls",
+  "kind": null,
+  "abbreviation": "afw"
+ },
+ {
+  "category": "Networking",
+  "resource": "Firewall policy",
+  "namespace": "Microsoft.Network/firewallPolicies",
+  "kind": null,
+  "abbreviation": "afwp"
+ },
+ {
+  "category": "Networking",
+  "resource": "ExpressRoute circuit",
+  "namespace": "Microsoft.Network/expressRouteCircuits",
+  "kind": null,
+  "abbreviation": "erc"
+ },
+ {
+  "category": "Networking",
+  "resource": "ExpressRoute direct",
+  "namespace": "Microsoft.Network/expressRoutePorts",
+  "kind": null,
+  "abbreviation": "erd"
+ },
+ {
+  "category": "Networking",
+  "resource": "ExpressRoute gateway",
+  "namespace": "Microsoft.Network/virtualNetworkGateways",
+  "kind": null,
+  "abbreviation": "ergw"
+ },
+ {
+  "category": "Networking",
+  "resource": "Front Door (Standard/Premium) profile",
+  "namespace": "Microsoft.Cdn/profiles",
+  "kind": null,
+  "abbreviation": "afd"
+ },
+ {
+  "category": "Networking",
+  "resource": "Front Door (Standard/Premium) endpoint",
+  "namespace": "Microsoft.Cdn/profiles/afdEndpoints",
+  "kind": null,
+  "abbreviation": "fde"
+ },
+ {
+  "category": "Networking",
+  "resource": "Front Door firewall policy",
+  "namespace": "Microsoft.Network/frontdoorWebApplicationFirewallPolicies",
+  "kind": null,
+  "abbreviation": "fdfp"
+ },
+ {
+  "category": "Networking",
+  "resource": "Front Door (classic)",
+  "namespace": "Microsoft.Network/frontDoors",
+  "kind": null,
+  "abbreviation": "afd"
+ },
+ {
+  "category": "Networking",
+  "resource": "IP group",
+  "namespace": "Microsoft.Network/ipGroups",
+  "kind": null,
+  "abbreviation": "ipg"
+ },
+ {
+  "category": "Networking",
+  "resource": "Load balancer (internal)",
+  "namespace": "Microsoft.Network/loadBalancers",
+  "kind": null,
+  "abbreviation": "lbi"
+ },
+ {
+  "category": "Networking",
+  "resource": "Load balancer (external)",
+  "namespace": "Microsoft.Network/loadBalancers",
+  "kind": null,
+  "abbreviation": "lbe"
+ },
+ {
+  "category": "Networking",
+  "resource": "Load balancer rule",
+  "namespace": "Microsoft.Network/loadBalancers/inboundNatRules",
+  "kind": null,
+  "abbreviation": "rule"
+ },
+ {
+  "category": "Networking",
+  "resource": "Local network gateway",
+  "namespace": "Microsoft.Network/localNetworkGateways",
+  "kind": null,
+  "abbreviation": "lgw"
+ },
+ {
+  "category": "Networking",
+  "resource": "NAT gateway",
+  "namespace": "Microsoft.Network/natGateways",
+  "kind": null,
+  "abbreviation": "ng"
+ },
+ {
+  "category": "Networking",
+  "resource": "Network interface (NIC)",
+  "namespace": "Microsoft.Network/networkInterfaces",
+  "kind": null,
+  "abbreviation": "nic"
+ },
+ {
+  "category": "Networking",
+  "resource": "Network security perimeter",
+  "namespace": "Microsoft.Network/networkSecurityPerimeters",
+  "kind": null,
+  "abbreviation": "nsp"
+ },
+ {
+  "category": "Networking",
+  "resource": "Network security group (NSG)",
+  "namespace": "Microsoft.Network/networkSecurityGroups",
+  "kind": null,
+  "abbreviation": "nsg"
+ },
+ {
+  "category": "Networking",
+  "resource": "Network security group (NSG) security rules",
+  "namespace": "Microsoft.Network/networkSecurityGroups/securityRules",
+  "kind": null,
+  "abbreviation": "nsgsr"
+ },
+ {
+  "category": "Networking",
+  "resource": "Network Watcher",
+  "namespace": "Microsoft.Network/networkWatchers",
+  "kind": null,
+  "abbreviation": "nw"
+ },
+ {
+  "category": "Networking",
+  "resource": "Private Link",
+  "namespace": "Microsoft.Network/privateLinkServices",
+  "kind": null,
+  "abbreviation": "pl"
+ },
+ {
+  "category": "Networking",
+  "resource": "Private endpoint",
+  "namespace": "Microsoft.Network/privateEndpoints",
+  "kind": null,
+  "abbreviation": "pep"
+ },
+ {
+  "category": "Networking",
+  "resource": "Public IP address",
+  "namespace": "Microsoft.Network/publicIPAddresses",
+  "kind": null,
+  "abbreviation": "pip"
+ },
+ {
+  "category": "Networking",
+  "resource": "Public IP address prefix",
+  "namespace": "Microsoft.Network/publicIPPrefixes",
+  "kind": null,
+  "abbreviation": "ippre"
+ },
+ {
+  "category": "Networking",
+  "resource": "Route filter",
+  "namespace": "Microsoft.Network/routeFilters",
+  "kind": null,
+  "abbreviation": "rf"
+ },
+ {
+  "category": "Networking",
+  "resource": "Route server",
+  "namespace": "Microsoft.Network/virtualHubs",
+  "kind": null,
+  "abbreviation": "rtserv"
+ },
+ {
+  "category": "Networking",
+  "resource": "Route table",
+  "namespace": "Microsoft.Network/routeTables",
+  "kind": null,
+  "abbreviation": "rt"
+ },
+ {
+  "category": "Networking",
+  "resource": "Service endpoint policy",
+  "namespace": "Microsoft.Network/serviceEndPointPolicies",
+  "kind": null,
+  "abbreviation": "se"
+ },
+ {
+  "category": "Networking",
+  "resource": "Traffic Manager profile",
+  "namespace": "Microsoft.Network/trafficManagerProfiles",
+  "kind": null,
+  "abbreviation": "traf"
+ },
+ {
+  "category": "Networking",
+  "resource": "User defined route (UDR)",
+  "namespace": "Microsoft.Network/routeTables/routes",
+  "kind": null,
+  "abbreviation": "udr"
+ },
+ {
+  "category": "Networking",
+  "resource": "Virtual network",
+  "namespace": "Microsoft.Network/virtualNetworks",
+  "kind": null,
+  "abbreviation": "vnet"
+ },
+ {
+  "category": "Networking",
+  "resource": "Virtual network gateway",
+  "namespace": "Microsoft.Network/virtualNetworkGateways",
+  "kind": null,
+  "abbreviation": "vgw"
+ },
+ {
+  "category": "Networking",
+  "resource": "Virtual network manager",
+  "namespace": "Microsoft.Network/networkManagers",
+  "kind": null,
+  "abbreviation": "vnm"
+ },
+ {
+  "category": "Networking",
+  "resource": "Virtual network peering",
+  "namespace": "Microsoft.Network/virtualNetworks/virtualNetworkPeerings",
+  "kind": null,
+  "abbreviation": "peer"
+ },
+ {
+  "category": "Networking",
+  "resource": "Virtual network subnet",
+  "namespace": "Microsoft.Network/virtualNetworks/subnets",
+  "kind": null,
+  "abbreviation": "snet"
+ },
+ {
+  "category": "Networking",
+  "resource": "Virtual WAN",
+  "namespace": "Microsoft.Network/virtualWans",
+  "kind": null,
+  "abbreviation": "vwan"
+ },
+ {
+  "category": "Networking",
+  "resource": "Virtual WAN Hub",
+  "namespace": "Microsoft.Network/virtualHubs",
+  "kind": null,
+  "abbreviation": "vhub"
+ },
+ {
+  "category": "Security",
+  "resource": "Azure Bastion",
+  "namespace": "Microsoft.Network/bastionHosts",
+  "kind": null,
+  "abbreviation": "bas"
+ },
+ {
+  "category": "Security",
+  "resource": "Key vault",
+  "namespace": "Microsoft.KeyVault/vaults",
+  "kind": null,
+  "abbreviation": "kv"
+ },
+ {
+  "category": "Security",
+  "resource": "Key Vault Managed HSM",
+  "namespace": "Microsoft.KeyVault/managedHSMs",
+  "kind": null,
+  "abbreviation": "kvmhsm"
+ },
+ {
+  "category": "Security",
+  "resource": "Managed identity",
+  "namespace": "Microsoft.ManagedIdentity/userAssignedIdentities",
+  "kind": null,
+  "abbreviation": "id"
+ },
+ {
+  "category": "Security",
+  "resource": "SSH key",
+  "namespace": "Microsoft.Compute/sshPublicKeys",
+  "kind": null,
+  "abbreviation": "sshkey"
+ },
+ {
+  "category": "Security",
+  "resource": "VPN Gateway",
+  "namespace": "Microsoft.Network/vpnGateways",
+  "kind": null,
+  "abbreviation": "vpng"
+ },
+ {
+  "category": "Security",
+  "resource": "VPN connection",
+  "namespace": "Microsoft.Network/vpnGateways/vpnConnections",
+  "kind": null,
+  "abbreviation": "vcn"
+ },
+ {
+  "category": "Security",
+  "resource": "VPN site",
+  "namespace": "Microsoft.Network/vpnGateways/vpnSites",
+  "kind": null,
+  "abbreviation": "vst"
+ },
+ {
+  "category": "Security",
+  "resource": "Web Application Firewall (WAF) policy",
+  "namespace": "Microsoft.Network/firewallPolicies",
+  "kind": null,
+  "abbreviation": "waf"
+ },
+ {
+  "category": "Security",
+  "resource": "Web Application Firewall (WAF) policy rule group",
+  "namespace": "Microsoft.Network/firewallPolicies/ruleGroups",
+  "kind": null,
+  "abbreviation": "wafrg"
+ },
+ {
+  "category": "Storage",
+  "resource": "Azure Backup Resource Guard",
+  "namespace": "Microsoft.DataProtection/resourceGuards",
+  "kind": null,
+  "abbreviation": "rgd"
+ },
+ {
+  "category": "Storage",
+  "resource": "Backup Vault name",
+  "namespace": "Microsoft.DataProtection/backupVaults",
+  "kind": null,
+  "abbreviation": "bvault"
+ },
+ {
+  "category": "Storage",
+  "resource": "Backup Vault policy",
+  "namespace": "Microsoft.DataProtection/backupVaults/backupPolicies",
+  "kind": null,
+  "abbreviation": "bkpol"
+ },
+ {
+  "category": "Storage",
+  "resource": "File share",
+  "namespace": "Microsoft.Storage/storageAccounts/fileServices/shares",
+  "kind": null,
+  "abbreviation": "share"
+ },
+ {
+  "category": "Storage",
+  "resource": "Storage account",
+  "namespace": "Microsoft.Storage/storageAccounts",
+  "kind": null,
+  "abbreviation": "st"
+ },
+ {
+  "category": "Storage",
+  "resource": "Storage Sync Service name",
+  "namespace": "Microsoft.StorageSync/storageSyncServices",
+  "kind": null,
+  "abbreviation": "sss"
+ },
+ {
+  "category": "Virtual desktop infrastructure",
+  "resource": "Virtual desktop host pool",
+  "namespace": "Microsoft.DesktopVirtualization/hostPools",
+  "kind": null,
+  "abbreviation": "vdpool"
+ },
+ {
+  "category": "Virtual desktop infrastructure",
+  "resource": "Virtual desktop application group",
+  "namespace": "Microsoft.DesktopVirtualization/applicationGroups",
+  "kind": null,
+  "abbreviation": "vdag"
+ },
+ {
+  "category": "Virtual desktop infrastructure",
+  "resource": "Virtual desktop workspace",
+  "namespace": "Microsoft.DesktopVirtualization/workspaces",
+  "kind": null,
+  "abbreviation": "vdws"
+ },
+ {
+  "category": "Virtual desktop infrastructure",
+  "resource": "Virtual desktop scaling plan",
+  "namespace": "Microsoft.DesktopVirtualization/scalingPlans",
+  "kind": null,
+  "abbreviation": "vdscaling"
+ }
+]

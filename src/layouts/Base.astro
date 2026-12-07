@@ -1,0 +1,102 @@
+---
+import "../styles/global.css";
+import meta from "../data/meta.json";
+interface Props { title: string; description?: string; wide?: boolean }
+const { title, description = "Name Azure resources the CAF way: patterns, abbreviations, region codes and rules, refreshed from Microsoft Learn and GitHub.", wide = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const nav = [
+  ["/", "Name builder"],
+  ["/guidelines", "Guidelines"],
+  ["/examples", "Examples"],
+  ["/abbreviations", "Abbreviations"],
+  ["/regions", "Region codes"],
+  ["/rules", "Naming rules"],
+  ["/private-dns-zones", "Private DNS"],
+  ["/sources", "Sources"],
+  ["/api", "API"],
+];
+const here = Astro.url.pathname.replace(base, "").replace(/\/$/, "").replace(/\/index\.html$/, "") || "/";
+const fetched = new Date(meta.fetchedAt).toISOString().slice(0, 10);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <title>{title === "NameMyAzure" ? title : `${title} · NameMyAzure`}</title>
+    <meta name="description" content={description} />
+    <meta name="application-name" content="NameMyAzure" />
+    <meta property="og:site_name" content="NameMyAzure" />
+    <meta property="og:title" content={title === "NameMyAzure" ? "NameMyAzure: name Azure resources the CAF way" : `${title} · NameMyAzure`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {Astro.site && <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />}
+    {Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
+    <script is:inline>
+      // Light by default; remember the visitor's choice.
+      try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch {}
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={`${base}/`}><span class="brand-mark">rg-</span> NameMyAzure</a>
+        <nav aria-label="Main">
+          {nav.map(([href, label]) => (
+            <a href={`${base}${href}`} aria-current={here === href ? "page" : undefined}>{label}</a>
+          ))}
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme"><span aria-hidden="true">◐</span> <span id="theme-label">Dark</span></button>
+      </div>
+    </header>
+    <main class:list={["wrap", { wide }]}>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Data fetched {fetched} from Microsoft Learn (CAF abbreviations, naming rules, Azure Backup geo-codes),
+          the Azure Naming Tool and aztfmod/azurecaf. <a href={`${base}/sources`}>Sources and update log</a>.
+        </p>
+        <p>Not an official Microsoft site. Guidelines based on the "Azure Naming Convention" deck (CAF-based standard).</p>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.getElementById("theme-toggle")!;
+      const label = document.getElementById("theme-label")!;
+      const show = () => (label.textContent = document.documentElement.dataset.theme === "dark" ? "Light" : "Dark");
+      toggle.addEventListener("click", () => {
+        const dark = document.documentElement.dataset.theme !== "dark";
+        if (dark) document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme;
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
+        show();
+      });
+      show();
+      // Filter any table that has a matching [data-filter-for] input.
+      document.querySelectorAll<HTMLInputElement>("input[data-filter-for]").forEach((input) => {
+        const table = document.getElementById(input.dataset.filterFor!);
+        const counter = document.querySelector(`[data-count-for="${input.dataset.filterFor}"]`);
+        const extra = document.querySelectorAll<HTMLInputElement | HTMLSelectElement>(`[data-filter-extra="${input.dataset.filterFor}"]`);
+        const rows = [...(table?.querySelectorAll<HTMLTableRowElement>("tbody tr") ?? [])];
+        const run = () => {
+          const q = input.value.trim().toLowerCase();
+          let shown = 0;
+          rows.forEach((r) => {
+            let ok = !q || r.textContent!.toLowerCase().includes(q);
+            extra.forEach((x) => {
+              const v = x instanceof HTMLInputElement && x.type === "checkbox" ? (x.checked ? x.value : "") : x.value;
+              if (v && !(r.dataset.tags ?? "").split(" ").includes(v)) ok = false;
+            });
+            r.hidden = !ok;
+            if (ok) shown++;
+          });
+          if (counter) counter.textContent = `${shown} of ${rows.length}`;
+        };
+        input.addEventListener("input", run);
+        extra.forEach((x) => x.addEventListener("change", run));
+        run();
+      });
+    </script>
+  </body>
+</html>

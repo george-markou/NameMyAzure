@@ -1,0 +1,80 @@
+---
+import Base from "../layouts/Base.astro";
+import c from "../data/convention.json";
+import meta from "../data/meta.json";
+import { conventionExamples } from "../lib/validate.mjs";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const all = conventionExamples(c);
+const sections = [...new Set(all.map((x) => x.section))];
+const failing = all.filter((x) => x.result && !x.result.ok);
+const unchecked = all.filter((x) => !x.result || (!x.result.namingTool && !x.result.azurecaf));
+const fetched = new Date(meta.fetchedAt).toISOString().slice(0, 10);
+---
+<Base title="Examples" description="Every example name from the convention, checked against the current Azure Naming Tool, azurecaf and Microsoft Learn rules." wide>
+  <h1>Examples, checked against today's rules</h1>
+  <p class="lead">
+    Every example from the convention, tested against the Azure Naming Tool and Terraform azurecaf rules fetched on {fetched},
+    with the Microsoft Learn limit for reference. When upstream rules change, the weekly pipeline re-runs this check.
+  </p>
+
+  <div class="grid summary">
+    <div class="card"><b>{all.length}</b> example names</div>
+    <div class="card"><b class="yes">{all.filter((x) => x.result?.ok).length}</b> pass every check</div>
+    <div class="card"><b class:list={{ no: failing.length }}>{failing.length}</b> flagged by a tool</div>
+    <div class="card"><b>{unchecked.length}</b> without a machine-readable rule</div>
+  </div>
+
+  {failing.length > 0 && (
+    <div class="callout warn">
+      <p><strong>Where the tools disagree with Microsoft Learn.</strong></p>
+      {failing.some((f) => f.key === "Compute/disks") && (
+        <p>The Azure Naming Tool only allows letters, digits and underscores for managed disks, so it rejects <code>osdisk-vmerpdb001</code>.
+        Microsoft Learn allows hyphens for disks ("Alphanumerics, underscores, and hyphens"), and Azure accepts them. The convention is fine;
+        if you use the Naming Tool for disks, allow hyphens in its disk regex (Admin → Resource types).</p>
+      )}
+      <p>Flags come from the tool named next to each issue. Microsoft Learn is the authority on what Azure accepts.</p>
+    </div>
+  )}
+
+  {sections.map((s) => (
+    <>
+      <h2>{s}</h2>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Resource</th><th>Example</th><th>Length</th><th>Microsoft Learn</th><th>Naming Tool</th><th>azurecaf</th><th>Result</th></tr></thead>
+        <tbody>
+          {all.filter((x) => x.section === s).map((x) => {
+            const r = x.result;
+            return (
+              <tr>
+                <td>{x.what}</td>
+                <td><code>{x.name}</code></td>
+                <td>{x.name.length}{r?.max ? ` / ${r.max}` : ""}</td>
+                <td class="small">{r?.learn ? <>{r.learn.length}<br /><span class="muted">{r.learn.scope}</span></> : "–"}</td>
+                <td>{r?.namingTool ? <><code>{r.namingTool.shortName}</code> <span class="muted">max {r.namingTool.max}</span></> : "–"}</td>
+                <td>{r?.azurecaf ? <><code>{r.azurecaf.slug}</code> <span class="muted">max {r.azurecaf.max}</span></> : "–"}</td>
+                <td>
+                  {!r ? <span class="badge info">No rule</span> : r.ok ? <span class="badge ok">OK</span> : (
+                    <>
+                      <span class="badge bad">Flagged</span>
+                      <ul class="issues">{r.issues.map((i) => <li><strong>{i.by}:</strong> {i.text}</li>)}</ul>
+                    </>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table></div>
+    </>
+  ))}
+  {c.nested.some((n) => n.guess) && <p class="note">The peering example is shortened with "…" in the deck; the full name here is filled in from the vnet examples.</p>}
+  <p class="note">Subscriptions and ASR policies have no entry in the Naming Tool or azurecaf data, so they show "No rule". Full rules per resource type: <a href={`${base}/rules`}>Naming rules</a>.</p>
+</Base>
+
+<style>
+  .summary { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 1.25rem 0; }
+  .summary b { font-size: 1.6rem; display: block; }
+  .small { font-size: 0.85rem; max-width: 18rem; }
+  ul.issues { margin: 0.3rem 0 0; padding-left: 1rem; font-size: 0.82rem; max-width: 26rem; word-break: break-word; }
+  td code { white-space: normal; word-break: break-all; }
+</style>

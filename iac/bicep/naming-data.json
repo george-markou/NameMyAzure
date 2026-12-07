@@ -1,0 +1,1430 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-06T18:09:50.276Z",
+ "pattern": "<type>-<workload>[-<component>]-<environment>-<region>[-<instance>]",
+ "environments": {
+  "prd": "Production",
+  "uat": "User acceptance testing",
+  "tst": "Test / QA",
+  "dev": "Development",
+  "sbx": "Sandbox, not connected to corporate network",
+  "shd": "Shared platform (hub, identity, management)",
+  "dr": "Disaster recovery"
+ },
+ "regions": {
+  "australiacentral": "auc",
+  "australiacentral2": "auc2",
+  "australiaeast": "aue",
+  "australiasoutheast": "aus",
+  "austriaeast": "ate",
+  "belgiumcentral": "bec",
+  "brazilsouth": "brs",
+  "brazilsoutheast": "brse",
+  "canadacentral": "cac",
+  "canadaeast": "cae",
+  "centralindia": "inc",
+  "centralus": "usc",
+  "centraluseuap": "ccy",
+  "chilecentral": "clc",
+  "chinaeast": "cne",
+  "chinaeast2": "cne2",
+  "chinaeast3": "cne3",
+  "chinanorth": "cnn",
+  "chinanorth2": "cnn2",
+  "chinanorth3": "cnn3",
+  "denmarkeast": "dke",
+  "eastasia": "ase",
+  "eastus": "use",
+  "eastus2": "use2",
+  "eastus2euap": "ecy",
+  "francecentral": "frc",
+  "francesouth": "frs",
+  "germanynorth": "den",
+  "germanywestcentral": "gwc",
+  "indiasouthcentral": "insc",
+  "indonesiacentral": "idc",
+  "israelcentral": "ilc",
+  "italynorth": "itn",
+  "japaneast": "jpe",
+  "japanwest": "jpw",
+  "jioindiacentral": "injc",
+  "jioindiawest": "injw",
+  "koreacentral": "krc",
+  "koreasouth": "krs",
+  "malaysiasouth": "mys",
+  "malaysiawest": "myw",
+  "mexicocentral": "mxc",
+  "newzealandnorth": "nzn",
+  "northcentralus": "usnc",
+  "northeastus5": "ne5s",
+  "northeurope": "neu",
+  "norwayeast": "noe",
+  "norwaywest": "now",
+  "polandcentral": "plc",
+  "qatarcentral": "qac",
+  "southafricanorth": "zan",
+  "southafricawest": "zaw",
+  "southcentralus": "ussc",
+  "southindia": "ins",
+  "southeastasia": "asse",
+  "southeastus": "use",
+  "spaincentral": "esc",
+  "swedencentral": "sec",
+  "swedensouth": "ses",
+  "switzerlandnorth": "chn",
+  "switzerlandwest": "chw",
+  "taiwannorth": "twn",
+  "taiwannorthwest": "twnr",
+  "uaecentral": "aec",
+  "uaenorth": "aen",
+  "uksouth": "uks",
+  "ukwest": "ukw",
+  "usdodcentral": "dodc",
+  "usdodeast": "dode",
+  "usgovarizona": "az",
+  "usgoviowa": "ia",
+  "usgovtexas": "tx",
+  "usgovvirginia": "va",
+  "westcentralus": "uswc",
+  "westeurope": "weu",
+  "westindia": "inw",
+  "westus": "usw",
+  "westus2": "usw2",
+  "westus3": "usw3",
+  "global": "glb"
+ },
+ "types": {
+  "aa": {
+   "abbr": "aa",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "acs": {
+   "abbr": "acs",
+   "max": 63,
+   "dashes": true,
+   "global": true
+  },
+  "adf": {
+   "abbr": "adf",
+   "max": 63,
+   "dashes": true,
+   "global": true
+  },
+  "afd": {
+   "abbr": "afd",
+   "max": 64,
+   "dashes": true,
+   "global": true
+  },
+  "afd-front-door-classic": {
+   "abbr": "afd",
+   "max": 64,
+   "dashes": true,
+   "global": true
+  },
+  "afd-front-door-standard-premium-profile": {
+   "abbr": "afd",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "afw": {
+   "abbr": "afw",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "afwp": {
+   "abbr": "afwp",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "ag": {
+   "abbr": "ag",
+   "max": 260,
+   "dashes": false,
+   "global": false
+  },
+  "agw": {
+   "abbr": "agw",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "aif": {
+   "abbr": "aif",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "ais": {
+   "abbr": "ais",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "aks": {
+   "abbr": "aks",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "amg": {
+   "abbr": "amg",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ampls": {
+   "abbr": "ampls",
+   "max": 255,
+   "dashes": true,
+   "global": false
+  },
+  "amr": {
+   "abbr": "amr",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "apim": {
+   "abbr": "apim",
+   "max": 50,
+   "dashes": true,
+   "global": true
+  },
+  "app": {
+   "abbr": "app",
+   "max": 60,
+   "dashes": true,
+   "global": true
+  },
+  "appcs": {
+   "abbr": "appcs",
+   "max": 50,
+   "dashes": true,
+   "global": true
+  },
+  "appi": {
+   "abbr": "appi",
+   "max": 260,
+   "dashes": false,
+   "global": false
+  },
+  "apr": {
+   "abbr": "apr",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "arcgw": {
+   "abbr": "arcgw",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "arck": {
+   "abbr": "arck",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "arcs": {
+   "abbr": "arcs",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "as": {
+   "abbr": "as",
+   "max": 63,
+   "dashes": false,
+   "global": false
+  },
+  "asa": {
+   "abbr": "asa",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "ase": {
+   "abbr": "ase",
+   "max": 36,
+   "dashes": true,
+   "global": false
+  },
+  "asg": {
+   "abbr": "asg",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "asp": {
+   "abbr": "asp",
+   "max": 60,
+   "dashes": true,
+   "global": false
+  },
+  "avail": {
+   "abbr": "avail",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "avi": {
+   "abbr": "avi",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ba": {
+   "abbr": "ba",
+   "max": 24,
+   "dashes": false,
+   "global": false
+  },
+  "bas": {
+   "abbr": "bas",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "bkpol": {
+   "abbr": "bkpol",
+   "max": 75,
+   "dashes": true,
+   "global": false
+  },
+  "bot": {
+   "abbr": "bot",
+   "max": 64,
+   "dashes": true,
+   "global": true
+  },
+  "bvault": {
+   "abbr": "bvault",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "ca": {
+   "abbr": "ca",
+   "max": 32,
+   "dashes": true,
+   "global": false
+  },
+  "cae": {
+   "abbr": "cae",
+   "max": 60,
+   "dashes": true,
+   "global": false
+  },
+  "caj": {
+   "abbr": "caj",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "cdne": {
+   "abbr": "cdne",
+   "max": 50,
+   "dashes": true,
+   "global": true
+  },
+  "cdnp": {
+   "abbr": "cdnp",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ce": {
+   "abbr": "ce",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ci": {
+   "abbr": "ci",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "cld": {
+   "abbr": "cld",
+   "max": 15,
+   "dashes": true,
+   "global": false
+  },
+  "cm": {
+   "abbr": "cm",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "cmt": {
+   "abbr": "cmt",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "con": {
+   "abbr": "con",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "coscas": {
+   "abbr": "coscas",
+   "max": 44,
+   "dashes": true,
+   "global": true
+  },
+  "cosgrm": {
+   "abbr": "cosgrm",
+   "max": 44,
+   "dashes": true,
+   "global": true
+  },
+  "cosmon": {
+   "abbr": "cosmon",
+   "max": 44,
+   "dashes": true,
+   "global": true
+  },
+  "cosmos": {
+   "abbr": "cosmos",
+   "max": 50,
+   "dashes": true,
+   "global": true
+  },
+  "cosno": {
+   "abbr": "cosno",
+   "max": 44,
+   "dashes": true,
+   "global": true
+  },
+  "cospos": {
+   "abbr": "cospos",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "costab": {
+   "abbr": "costab",
+   "max": 44,
+   "dashes": true,
+   "global": true
+  },
+  "cr": {
+   "abbr": "cr",
+   "max": 50,
+   "dashes": false,
+   "global": true
+  },
+  "cs": {
+   "abbr": "cs",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "cstv": {
+   "abbr": "cstv",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "cstvt": {
+   "abbr": "cstvt",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "cv": {
+   "abbr": "cv",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "dbac": {
+   "abbr": "dbac",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "dbw": {
+   "abbr": "dbw",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "dce": {
+   "abbr": "dce",
+   "max": 44,
+   "dashes": true,
+   "global": false
+  },
+  "dcr": {
+   "abbr": "dcr",
+   "max": 44,
+   "dashes": true,
+   "global": false
+  },
+  "dec": {
+   "abbr": "dec",
+   "max": 22,
+   "dashes": false,
+   "global": true
+  },
+  "dedb": {
+   "abbr": "dedb",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "des": {
+   "abbr": "des",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "dh": {
+   "abbr": "dh",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "di": {
+   "abbr": "di",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "disk": {
+   "abbr": "disk",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "dls": {
+   "abbr": "dls",
+   "max": 24,
+   "dashes": false,
+   "global": true
+  },
+  "dms": {
+   "abbr": "dms",
+   "max": 62,
+   "dashes": true,
+   "global": false
+  },
+  "dnsfrs": {
+   "abbr": "dnsfrs",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "dnspr": {
+   "abbr": "dnspr",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "dt": {
+   "abbr": "dt",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "ec": {
+   "abbr": "ec",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ee": {
+   "abbr": "ee",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "egst": {
+   "abbr": "egst",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "erc": {
+   "abbr": "erc",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "erd": {
+   "abbr": "erd",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ergw": {
+   "abbr": "ergw",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "evgd": {
+   "abbr": "evgd",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "evgns": {
+   "abbr": "evgns",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "evgs": {
+   "abbr": "evgs",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "evgt": {
+   "abbr": "evgt",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "evh": {
+   "abbr": "evh",
+   "max": 256,
+   "dashes": true,
+   "global": false
+  },
+  "evhcg": {
+   "abbr": "evhcg",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "evhns": {
+   "abbr": "evhns",
+   "max": 50,
+   "dashes": true,
+   "global": true
+  },
+  "face": {
+   "abbr": "face",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "fc": {
+   "abbr": "fc",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "fde": {
+   "abbr": "fde",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "fdfp": {
+   "abbr": "fdfp",
+   "max": 128,
+   "dashes": false,
+   "global": false
+  },
+  "fleet": {
+   "abbr": "fleet",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "func": {
+   "abbr": "func",
+   "max": 60,
+   "dashes": true,
+   "global": true
+  },
+  "gal": {
+   "abbr": "gal",
+   "max": 80,
+   "dashes": false,
+   "global": false
+  },
+  "hadoop": {
+   "abbr": "hadoop",
+   "max": 59,
+   "dashes": true,
+   "global": true
+  },
+  "hbase": {
+   "abbr": "hbase",
+   "max": 59,
+   "dashes": true,
+   "global": true
+  },
+  "hi": {
+   "abbr": "hi",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "host": {
+   "abbr": "host",
+   "max": 36,
+   "dashes": true,
+   "global": false
+  },
+  "hub": {
+   "abbr": "hub",
+   "max": 33,
+   "dashes": true,
+   "global": false
+  },
+  "ia": {
+   "abbr": "ia",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "id": {
+   "abbr": "id",
+   "max": 128,
+   "dashes": true,
+   "global": false
+  },
+  "in": {
+   "abbr": "in",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "iot": {
+   "abbr": "iot",
+   "max": 50,
+   "dashes": true,
+   "global": true
+  },
+  "ipg": {
+   "abbr": "ipg",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ippre": {
+   "abbr": "ippre",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "ir": {
+   "abbr": "ir",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "it": {
+   "abbr": "it",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "kafka": {
+   "abbr": "kafka",
+   "max": 59,
+   "dashes": true,
+   "global": true
+  },
+  "kv": {
+   "abbr": "kv",
+   "max": 24,
+   "dashes": true,
+   "global": true
+  },
+  "kvmhsm": {
+   "abbr": "kvmhsm",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "lac": {
+   "abbr": "lac",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "lang": {
+   "abbr": "lang",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "lbe": {
+   "abbr": "lbe",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "lbi": {
+   "abbr": "lbi",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "lgw": {
+   "abbr": "lgw",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "log": {
+   "abbr": "log",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "logic": {
+   "abbr": "logic",
+   "max": 43,
+   "dashes": true,
+   "global": false
+  },
+  "lt": {
+   "abbr": "lt",
+   "max": 64,
+   "dashes": true,
+   "global": true
+  },
+  "map": {
+   "abbr": "map",
+   "max": 98,
+   "dashes": true,
+   "global": false
+  },
+  "mc": {
+   "abbr": "mc",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "mdp": {
+   "abbr": "mdp",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "mg": {
+   "abbr": "mg",
+   "max": 90,
+   "dashes": true,
+   "global": false
+  },
+  "migr": {
+   "abbr": "migr",
+   "max": 57,
+   "dashes": true,
+   "global": false
+  },
+  "mls": {
+   "abbr": "mls",
+   "max": 59,
+   "dashes": true,
+   "global": true
+  },
+  "mlw": {
+   "abbr": "mlw",
+   "max": 33,
+   "dashes": true,
+   "global": false
+  },
+  "mysql": {
+   "abbr": "mysql",
+   "max": 63,
+   "dashes": true,
+   "global": true
+  },
+  "ng": {
+   "abbr": "ng",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "nic": {
+   "abbr": "nic",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "np": {
+   "abbr": "np",
+   "max": 12,
+   "dashes": false,
+   "global": false
+  },
+  "npsystem": {
+   "abbr": "npsystem",
+   "max": 12,
+   "dashes": false,
+   "global": false
+  },
+  "nsg": {
+   "abbr": "nsg",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "nsgsr": {
+   "abbr": "nsgsr",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "nsp": {
+   "abbr": "nsp",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ntf": {
+   "abbr": "ntf",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ntfns": {
+   "abbr": "ntfns",
+   "max": 50,
+   "dashes": true,
+   "global": true
+  },
+  "nw": {
+   "abbr": "nw",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "oai": {
+   "abbr": "oai",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "osdisk": {
+   "abbr": "osdisk",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "out": {
+   "abbr": "out",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "pack": {
+   "abbr": "pack",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "pbi": {
+   "abbr": "pbi",
+   "max": 63,
+   "dashes": false,
+   "global": false
+  },
+  "pcert": {
+   "abbr": "pcert",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "peer": {
+   "abbr": "peer",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "pep": {
+   "abbr": "pep",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "pgsql": {
+   "abbr": "pgsql",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "pip": {
+   "abbr": "pip",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "pl": {
+   "abbr": "pl",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "pls": {
+   "abbr": "pls",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "ppg": {
+   "abbr": "ppg",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "proj": {
+   "abbr": "proj",
+   "max": 33,
+   "dashes": true,
+   "global": false
+  },
+  "proj-foundry-account-project": {
+   "abbr": "proj",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "proj-project": {
+   "abbr": "proj",
+   "max": 33,
+   "dashes": true,
+   "global": false
+  },
+  "provs": {
+   "abbr": "provs",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "pview": {
+   "abbr": "pview",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "rf": {
+   "abbr": "rf",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "rg": {
+   "abbr": "rg",
+   "max": 90,
+   "dashes": true,
+   "global": false
+  },
+  "rgd": {
+   "abbr": "rgd",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "rpc": {
+   "abbr": "rpc",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "rsv": {
+   "abbr": "rsv",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "rt": {
+   "abbr": "rt",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "rtserv": {
+   "abbr": "rtserv",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "rule": {
+   "abbr": "rule",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "sbns": {
+   "abbr": "sbns",
+   "max": 50,
+   "dashes": true,
+   "global": true
+  },
+  "sbq": {
+   "abbr": "sbq",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "sbt": {
+   "abbr": "sbt",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "sbts": {
+   "abbr": "sbts",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "sbtsf": {
+   "abbr": "sbtsf",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "script": {
+   "abbr": "script",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "se": {
+   "abbr": "se",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "sf": {
+   "abbr": "sf",
+   "max": 23,
+   "dashes": true,
+   "global": false
+  },
+  "sfmc": {
+   "abbr": "sfmc",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "share": {
+   "abbr": "share",
+   "max": 63,
+   "dashes": true,
+   "global": false
+  },
+  "sigr": {
+   "abbr": "sigr",
+   "max": 63,
+   "dashes": true,
+   "global": true
+  },
+  "snap": {
+   "abbr": "snap",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "snet": {
+   "abbr": "snet",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "spark": {
+   "abbr": "spark",
+   "max": 59,
+   "dashes": true,
+   "global": true
+  },
+  "spch": {
+   "abbr": "spch",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "sql": {
+   "abbr": "sql",
+   "max": 63,
+   "dashes": true,
+   "global": true
+  },
+  "sqldb": {
+   "abbr": "sqldb",
+   "max": 128,
+   "dashes": false,
+   "global": false
+  },
+  "sqlep": {
+   "abbr": "sqlep",
+   "max": 128,
+   "dashes": true,
+   "global": false
+  },
+  "sqlja": {
+   "abbr": "sqlja",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "sqlmi": {
+   "abbr": "sqlmi",
+   "max": 63,
+   "dashes": true,
+   "global": true
+  },
+  "srch": {
+   "abbr": "srch",
+   "max": 60,
+   "dashes": true,
+   "global": false
+  },
+  "sshkey": {
+   "abbr": "sshkey",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "sss": {
+   "abbr": "sss",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "st": {
+   "abbr": "st",
+   "max": 24,
+   "dashes": false,
+   "global": true
+  },
+  "stapp": {
+   "abbr": "stapp",
+   "max": 40,
+   "dashes": true,
+   "global": false
+  },
+  "storm": {
+   "abbr": "storm",
+   "max": 59,
+   "dashes": true,
+   "global": true
+  },
+  "stvm": {
+   "abbr": "stvm",
+   "max": 24,
+   "dashes": false,
+   "global": true
+  },
+  "syndp": {
+   "abbr": "syndp",
+   "max": 60,
+   "dashes": false,
+   "global": false
+  },
+  "synplh": {
+   "abbr": "synplh",
+   "max": 45,
+   "dashes": false,
+   "global": false
+  },
+  "synsp": {
+   "abbr": "synsp",
+   "max": 15,
+   "dashes": false,
+   "global": false
+  },
+  "synw": {
+   "abbr": "synw",
+   "max": 50,
+   "dashes": true,
+   "global": true
+  },
+  "th": {
+   "abbr": "th",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "traf": {
+   "abbr": "traf",
+   "max": 63,
+   "dashes": true,
+   "global": true
+  },
+  "trsl": {
+   "abbr": "trsl",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "ts": {
+   "abbr": "ts",
+   "max": 90,
+   "dashes": true,
+   "global": false
+  },
+  "tsi": {
+   "abbr": "tsi",
+   "max": 90,
+   "dashes": false,
+   "global": false
+  },
+  "udr": {
+   "abbr": "udr",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "vcn": {
+   "abbr": "vcn",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "vdag": {
+   "abbr": "vdag",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "vdpool": {
+   "abbr": "vdpool",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "vdscaling": {
+   "abbr": "vdscaling",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "vdws": {
+   "abbr": "vdws",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "ve": {
+   "abbr": "ve",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "vgw": {
+   "abbr": "vgw",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "vhub": {
+   "abbr": "vhub",
+   "max": 50,
+   "dashes": true,
+   "global": false
+  },
+  "vm": {
+   "abbr": "vm",
+   "max": 15,
+   "dashes": true,
+   "global": false
+  },
+  "vm-linux": {
+   "abbr": "vm",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "vm-windows": {
+   "abbr": "vm",
+   "max": 15,
+   "dashes": true,
+   "global": false
+  },
+  "vmss": {
+   "abbr": "vmss",
+   "max": 15,
+   "dashes": true,
+   "global": false
+  },
+  "vmss-linux": {
+   "abbr": "vmss",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "vmss-windows": {
+   "abbr": "vmss",
+   "max": 15,
+   "dashes": true,
+   "global": false
+  },
+  "vnet": {
+   "abbr": "vnet",
+   "max": 64,
+   "dashes": true,
+   "global": false
+  },
+  "vnm": {
+   "abbr": "vnm",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "vpng": {
+   "abbr": "vpng",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "vst": {
+   "abbr": "vst",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "vwan": {
+   "abbr": "vwan",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "waf": {
+   "abbr": "waf",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "wafrg": {
+   "abbr": "wafrg",
+   "max": 80,
+   "dashes": true,
+   "global": false
+  },
+  "wl": {
+   "abbr": "wl",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  },
+  "wps": {
+   "abbr": "wps",
+   "max": 260,
+   "dashes": true,
+   "global": false
+  }
+ }
+}

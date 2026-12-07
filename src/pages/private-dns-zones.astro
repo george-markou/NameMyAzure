@@ -1,0 +1,161 @@
+---
+import Base from "../layouts/Base.astro";
+import c from "../data/convention.json";
+import regions from "../data/regions.json";
+import meta from "../data/meta.json";
+import { zones, alzGaps, resolveZone } from "../lib/dns.mjs";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const all = zones();
+const commercial = all.filter((z) => z.cloud === "Commercial");
+const regional = commercial.filter((z) => z.needsRegion);
+const recordsRegional = commercial.filter((z) => z.recordsUseRegion);
+const gaps = alzGaps();
+const ours = c.regions.filter((r) => r.armName);
+const byArm = Object.fromEntries(regions.map((r) => [r.armName, r]));
+const src = meta.sources;
+const svc = (z: any) => [...new Set(z.services.map((s: any) => s.resource))].join(", ");
+const regionOptions = regions.filter((r) => r.backupGeoCode || r.namingTool).map((r) => ({ arm: r.armName, name: r.name, geo: r.backupGeoCode }));
+---
+<Base title="Private DNS zones" description="Private DNS zone names for Azure private endpoints, which zones need a region name or geo-code, and how the ALZ zone lists compare with Microsoft Learn." wide>
+  <h1>Private DNS zones for private endpoints</h1>
+  <p class="lead">
+    Private DNS zone names are fixed by Azure: use them exactly as listed, don't apply the naming convention to them.
+    The official list is <a href={src.privateDnsZones.page}>Azure Private Endpoint private DNS zone values</a> on Microsoft Learn
+    ({commercial.length} zones in the commercial cloud). Azure Landing Zones create them with the{" "}
+    <a href={src.alzBicepDnsZones.page}>Bicep</a> and <a href={src.alzTerraformDnsZones.page}>Terraform</a> private-link-private-dns-zones pattern modules.
+  </p>
+  <nav class="toc" aria-label="On this page">
+    <a href="#regional">Zones that need a region</a><a href="#records">Region in the records</a><a href="#alz">ALZ vs Microsoft Learn</a><a href="#all">All zones</a>
+  </nav>
+
+  <h2 id="regional">Zones that need a region name or geo-code</h2>
+  <p>A few zones include the region, so you need one zone per region you deploy to. There are two kinds of placeholder, and they use <strong>different</strong> region codes:</p>
+  <div class="grid">
+    <div class="card">
+      <h3><code>{"{regionName}"}</code> · region name</h3>
+      <p>The ARM location name, as returned by <code>az account list-locations</code>: <code>germanywestcentral</code>, <code>westeurope</code>. Learn writes <code>{"{region}"}</code> in a few rows; it means the same.</p>
+    </div>
+    <div class="card">
+      <h3><code>{"{regionCode}"}</code> · geo-code</h3>
+      <p>The <a href={src.backupGeoCodes.page}>Azure Backup geo-code</a>: <code>gwc</code>, <code>we</code>, <code>ne</code>.
+        It is <strong>not</strong> the convention's code or the Naming Tool's: West Europe is <code>we</code>, not <code>weu</code> or <code>euw</code>.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <label>Show zone names for
+      <select id="dns-region">
+        <optgroup label="Convention regions">
+          {ours.map((r) => <option value={r.armName!} data-geo={byArm[r.armName!]?.backupGeoCode ?? ""}>{r.name} ({r.code})</option>)}
+        </optgroup>
+        <optgroup label="All regions">
+          {regionOptions.map((r) => <option value={r.arm} data-geo={r.geo ?? ""}>{r.name}</option>)}
+        </optgroup>
+      </select>
+    </label>
+  </div>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Zone template</th><th>Placeholder</th><th>Zone name for the selected region</th><th>Used by</th><th>ALZ</th></tr></thead>
+    <tbody>
+      {regional.map((z) => (
+        <tr>
+          <td><code>{z.zone}</code></td>
+          <td>{z.needsRegion === "regionCode" ? <span class="badge warn">geo-code</span> : <span class="badge info">region name</span>}</td>
+          <td><code class="resolved" data-template={z.zone}>{resolveZone(z.zone, ours[0].armName!)}</code>
+            {z.otherPlaceholders.length > 0 && <div class="muted small">{z.otherPlaceholders.map((p) => `{${p}}`).join(", ")} is set per resource</div>}</td>
+          <td class="small">{svc(z)}</td>
+          <td>{z.alzBicep || z.alzTerraform ? <span class="yes">Yes</span> : <span class="muted">No</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="note" id="geo-missing" hidden>The selected region has no Azure Backup geo-code, so <code>{"{regionCode}"}</code> zones can't be created there.</p>
+
+  <h3>Convention regions at a glance</h3>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Region</th><th>Our code</th><th>{"{regionName}"}</th><th>{"{regionCode}"} (geo-code)</th><th>Backup zone</th></tr></thead>
+    <tbody>
+      {ours.map((r) => {
+        const x = byArm[r.armName!];
+        return (
+          <tr>
+            <td>{r.name}</td><td><code class="ours">{r.code}</code></td><td><code>{r.armName}</code></td>
+            <td><code class:list={{ diff: x?.backupGeoCode !== r.code }}>{x?.backupGeoCode ?? "–"}</code></td>
+            <td><code>{resolveZone("privatelink.{regionCode}.backup.windowsazure.com", r.armName!)}</code></td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table></div>
+  <p class="note">Highlighted geo-codes differ from the convention's code. The private DNS zone must use the geo-code, whatever code your resource names use.</p>
+
+  <h2 id="records">Zones where only the records carry the region</h2>
+  <p>These zones are global (one zone for all regions), but the records Azure adds inside them include the region. Nothing to name, but expect region codes in the record names.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Zone</th><th>Records use</th><th>Used by</th></tr></thead>
+    <tbody>
+      {recordsRegional.map((z) => (
+        <tr><td><code>{z.zone}</code></td><td>{z.recordsUseRegion === "regionCode" ? <span class="badge warn">geo-code</span> : <span class="badge info">region name</span>}</td><td class="small">{svc(z)}</td></tr>
+      ))}
+    </tbody>
+  </table></div>
+
+  <h2 id="alz">ALZ lists vs Microsoft Learn</h2>
+  <p>ALZ creates {src.alzBicepDnsZones.count} zones with Bicep and {src.alzTerraformDnsZones.count} with Terraform. The differences, refreshed by the weekly pipeline:</p>
+  <div class="grid">
+    <div class="card"><h3>On Learn, not in ALZ ({gaps.notInAlz.length})</h3><ul class="tight">{gaps.notInAlz.map((z) => <li><code>{z}</code></li>)}</ul>
+      <p class="muted small">Mostly zones with a per-resource placeholder, or newer services. Add them yourself if you use the service.</p></div>
+    <div class="card"><h3>In ALZ, not on Learn ({gaps.notInLearn.length})</h3><ul class="tight">{gaps.notInLearn.map((z) => <li><code>{z}</code></li>)}</ul></div>
+    <div class="card"><h3>Only in ALZ Bicep ({gaps.bicepOnly.length})</h3><ul class="tight">{gaps.bicepOnly.map((z) => <li><code>{z}</code></li>)}</ul></div>
+    <div class="card"><h3>Only in ALZ Terraform ({gaps.terraformOnly.length})</h3><ul class="tight">{gaps.terraformOnly.map((z) => <li><code>{z}</code></li>)}</ul></div>
+  </div>
+
+  <h2 id="all">All zones</h2>
+  <div class="toolbar">
+    <input type="search" placeholder="Search: blob, vault, Microsoft.Web…" data-filter-for="zones" aria-label="Search zones" />
+    <select data-filter-extra="zones" aria-label="Cloud">
+      <option value="cloud-commercial">Commercial</option>
+      <option value="cloud-government">Government</option>
+      <option value="cloud-china">China</option>
+      <option value="">All clouds</option>
+    </select>
+    <label><input type="checkbox" value="regional" data-filter-extra="zones" /> Only zones that need a region</label>
+    <label><input type="checkbox" value="not-alz" data-filter-extra="zones" /> Only zones ALZ doesn't create</label>
+    <span class="muted" data-count-for="zones"></span>
+  </div>
+  <div class="table-scroll"><table id="zones">
+    <thead><tr><th>Private DNS zone</th><th>Service</th><th>Subresource</th><th>Category</th><th>ALZ Bicep</th><th>ALZ Terraform</th></tr></thead>
+    <tbody>
+      {all.map((z) => (
+        <tr data-tags={[`cloud-${z.cloud.toLowerCase()}`, z.needsRegion && "regional", z.cloud === "Commercial" && !z.alzBicep && !z.alzTerraform && "not-alz"].filter(Boolean).join(" ")}>
+          <td><code>{z.zone}</code>{z.needsRegion && <> <span class={`badge ${z.needsRegion === "regionCode" ? "warn" : "info"}`}>{z.needsRegion === "regionCode" ? "geo-code" : "region"}</span></>}</td>
+          <td class="small">{z.services.map((s) => <div>{s.resource}{s.namespace && <span class="muted"> {s.namespace}</span>}</div>)}</td>
+          <td class="small">{[...new Set(z.services.map((s) => s.subresource))].join(", ")}</td>
+          <td class="small">{[...new Set(z.services.map((s) => s.category))].join(", ")}</td>
+          <td>{z.cloud !== "Commercial" ? "–" : z.alzBicep ? <span class="yes">✓</span> : <span class="muted">–</span>}</td>
+          <td>{z.cloud !== "Commercial" ? "–" : z.alzTerraform ? <span class="yes">✓</span> : <span class="muted">–</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="note">Also available as JSON: <a href={`${base}/api/v1/private-dns-zones.json`}>all zones</a> and per region, e.g. <a href={`${base}/api/v1/private-dns-zones/germanywestcentral.json`}>germanywestcentral</a>.</p>
+
+  <script>
+    const sel = document.getElementById("dns-region") as HTMLSelectElement;
+    const update = () => {
+      const opt = sel.selectedOptions[0];
+      const geo = opt.dataset.geo || "";
+      document.querySelectorAll<HTMLElement>("code.resolved").forEach((el) => {
+        el.textContent = el.dataset.template!.replaceAll("{regionName}", sel.value).replaceAll("{regionCode}", geo || "{regionCode}");
+      });
+      document.getElementById("geo-missing")!.hidden = !!geo;
+    };
+    sel.addEventListener("change", update);
+    update();
+  </script>
+</Base>
+<style>
+  .small { font-size: 0.85rem; }
+  td code { white-space: normal; word-break: break-all; }
+  .card p { margin: 0.3rem 0; font-size: 0.93rem; }
+</style>

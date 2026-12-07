@@ -1,0 +1,758 @@
+[
+ {
+  "name": "Australia Central",
+  "armName": "australiacentral",
+  "namingTool": "auc",
+  "backupGeoCode": "acl",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Australia Central 2",
+  "armName": "australiacentral2",
+  "namingTool": "auc2",
+  "backupGeoCode": "acl2",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Australia East",
+  "armName": "australiaeast",
+  "namingTool": "aue",
+  "backupGeoCode": "ae",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Australia Southeast",
+  "armName": "australiasoutheast",
+  "namingTool": "aus",
+  "backupGeoCode": "ase",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null,
+  "collisions": [
+   {
+    "code": "ase",
+    "list": "namingTool",
+    "means": "East Asia"
+   }
+  ]
+ },
+ {
+  "name": "Austria East",
+  "armName": "austriaeast",
+  "namingTool": "ate",
+  "backupGeoCode": null,
+  "status": "namingToolOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Belgium Central",
+  "armName": "belgiumcentral",
+  "namingTool": "bec",
+  "backupGeoCode": null,
+  "status": "namingToolOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Brazil South",
+  "armName": "brazilsouth",
+  "namingTool": "brs",
+  "backupGeoCode": "brs",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Brazil Southeast",
+  "armName": "brazilsoutheast",
+  "namingTool": "brse",
+  "backupGeoCode": "bse",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Canada Central",
+  "armName": "canadacentral",
+  "namingTool": "cac",
+  "backupGeoCode": "cnc",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Canada East",
+  "armName": "canadaeast",
+  "namingTool": "cae",
+  "backupGeoCode": "cne",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null,
+  "collisions": [
+   {
+    "code": "cne",
+    "list": "namingTool",
+    "means": "China East"
+   }
+  ]
+ },
+ {
+  "name": "Central India",
+  "armName": "centralindia",
+  "namingTool": "inc",
+  "backupGeoCode": "inc",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Central US",
+  "armName": "centralus",
+  "namingTool": "usc",
+  "backupGeoCode": "cus",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Central US EUAP",
+  "armName": "centraluseuap",
+  "namingTool": null,
+  "backupGeoCode": "ccy",
+  "status": "backupOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Chile Central",
+  "armName": "chilecentral",
+  "namingTool": "clc",
+  "backupGeoCode": "clc",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "China East",
+  "armName": "chinaeast",
+  "namingTool": "cne",
+  "backupGeoCode": "sha",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null,
+  "collisions": [
+   {
+    "code": "cne",
+    "list": "backup",
+    "means": "Canada East"
+   }
+  ]
+ },
+ {
+  "name": "China East 2",
+  "armName": "chinaeast2",
+  "namingTool": "cne2",
+  "backupGeoCode": "sha2",
+  "backupAltCodes": [
+   "bj2r"
+  ],
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "China East 3",
+  "armName": "chinaeast3",
+  "namingTool": "cne3",
+  "backupGeoCode": "sha3",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "China North",
+  "armName": "chinanorth",
+  "namingTool": "cnn",
+  "backupGeoCode": "bjb",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "China North 2",
+  "armName": "chinanorth2",
+  "namingTool": "cnn2",
+  "backupGeoCode": "bjb2",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "China North 3",
+  "armName": "chinanorth3",
+  "namingTool": "cnn3",
+  "backupGeoCode": "bjb3",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Denmark East",
+  "armName": "denmarkeast",
+  "namingTool": "dke",
+  "backupGeoCode": null,
+  "status": "namingToolOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "East Asia",
+  "armName": "eastasia",
+  "namingTool": "ase",
+  "backupGeoCode": "ea",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null,
+  "collisions": [
+   {
+    "code": "ase",
+    "list": "backup",
+    "means": "Australia Southeast"
+   }
+  ]
+ },
+ {
+  "name": "East US",
+  "armName": "eastus",
+  "namingTool": "use",
+  "backupGeoCode": "eus",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null,
+  "collisions": [
+   {
+    "code": "use",
+    "list": "backup",
+    "means": "Southeast US"
+   }
+  ]
+ },
+ {
+  "name": "East US 2",
+  "armName": "eastus2",
+  "namingTool": "use2",
+  "backupGeoCode": "eus2",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "East US 2 EUAP",
+  "armName": "eastus2euap",
+  "namingTool": null,
+  "backupGeoCode": "ecy",
+  "status": "backupOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "France Central",
+  "armName": "francecentral",
+  "namingTool": "frc",
+  "backupGeoCode": "frc",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "France South",
+  "armName": "francesouth",
+  "namingTool": "frs",
+  "backupGeoCode": "frs",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Germany North",
+  "armName": "germanynorth",
+  "namingTool": "den",
+  "backupGeoCode": "gn",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Germany West Central",
+  "armName": "germanywestcentral",
+  "namingTool": "dewc",
+  "backupGeoCode": "gwc",
+  "status": "differs",
+  "ourCode": "gwc",
+  "ourRole": "Primary"
+ },
+ {
+  "name": "India South Central",
+  "armName": "indiasouthcentral",
+  "namingTool": "insc",
+  "backupGeoCode": "isc",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Indonesia Central",
+  "armName": "indonesiacentral",
+  "namingTool": "idc",
+  "backupGeoCode": "idc",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Israel Central",
+  "armName": "israelcentral",
+  "namingTool": "ilc",
+  "backupGeoCode": "ilc",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Italy North",
+  "armName": "italynorth",
+  "namingTool": "itn",
+  "backupGeoCode": "itn",
+  "status": "match",
+  "ourCode": "itn",
+  "ourRole": "Secondary / DR"
+ },
+ {
+  "name": "Japan East",
+  "armName": "japaneast",
+  "namingTool": "jpe",
+  "backupGeoCode": "jpe",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Japan West",
+  "armName": "japanwest",
+  "namingTool": "jpw",
+  "backupGeoCode": "jpw",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Jio India Central",
+  "armName": "jioindiacentral",
+  "namingTool": "injc",
+  "backupGeoCode": "jic",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Jio India West",
+  "armName": "jioindiawest",
+  "namingTool": "injw",
+  "backupGeoCode": "jiw",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Korea Central",
+  "armName": "koreacentral",
+  "namingTool": "krc",
+  "backupGeoCode": "krc",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Korea South",
+  "armName": "koreasouth",
+  "namingTool": "krs",
+  "backupGeoCode": "krs",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Malaysia South",
+  "armName": "malaysiasouth",
+  "namingTool": null,
+  "backupGeoCode": "mys",
+  "status": "backupOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Malaysia West",
+  "armName": "malaysiawest",
+  "namingTool": "myw",
+  "backupGeoCode": "myw",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Mexico Central",
+  "armName": "mexicocentral",
+  "namingTool": "mxc",
+  "backupGeoCode": "mxc",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "New Zealand North",
+  "armName": "newzealandnorth",
+  "namingTool": "nzn",
+  "backupGeoCode": "nzn",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "North Central US",
+  "armName": "northcentralus",
+  "namingTool": "usnc",
+  "backupGeoCode": "ncus",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "North East US 5",
+  "armName": "northeastus5",
+  "namingTool": null,
+  "backupGeoCode": "ne5s",
+  "status": "backupOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "North Europe",
+  "armName": "northeurope",
+  "namingTool": "eun",
+  "backupGeoCode": "ne",
+  "status": "differs",
+  "ourCode": "neu",
+  "ourRole": ""
+ },
+ {
+  "name": "Norway East",
+  "armName": "norwayeast",
+  "namingTool": "noe",
+  "backupGeoCode": "nwe",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Norway West",
+  "armName": "norwaywest",
+  "namingTool": "now",
+  "backupGeoCode": "nww",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Poland Central",
+  "armName": "polandcentral",
+  "namingTool": "plc",
+  "backupGeoCode": "plc",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Qatar Central",
+  "armName": "qatarcentral",
+  "namingTool": "qac",
+  "backupGeoCode": "qac",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "South Africa North",
+  "armName": "southafricanorth",
+  "namingTool": "zan",
+  "backupGeoCode": "san",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "South Africa West",
+  "armName": "southafricawest",
+  "namingTool": "zaw",
+  "backupGeoCode": "saw",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "South Central US",
+  "armName": "southcentralus",
+  "namingTool": "ussc",
+  "backupGeoCode": "scus",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "South India",
+  "armName": "southindia",
+  "namingTool": "ins",
+  "backupGeoCode": "ins",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Southeast Asia",
+  "armName": "southeastasia",
+  "namingTool": "asse",
+  "backupGeoCode": "sea",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Southeast US",
+  "armName": "southeastus",
+  "namingTool": null,
+  "backupGeoCode": "use",
+  "status": "backupOnly",
+  "ourCode": null,
+  "ourRole": null,
+  "collisions": [
+   {
+    "code": "use",
+    "list": "namingTool",
+    "means": "East US"
+   }
+  ]
+ },
+ {
+  "name": "Spain Central",
+  "armName": "spaincentral",
+  "namingTool": "esc",
+  "backupGeoCode": "spc",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Sweden Central",
+  "armName": "swedencentral",
+  "namingTool": "sec",
+  "backupGeoCode": "sdc",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Sweden South",
+  "armName": "swedensouth",
+  "namingTool": "ses",
+  "backupGeoCode": "sds",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Switzerland North",
+  "armName": "switzerlandnorth",
+  "namingTool": "chn",
+  "backupGeoCode": "szn",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Switzerland West",
+  "armName": "switzerlandwest",
+  "namingTool": "chw",
+  "backupGeoCode": "szw",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Taiwan North",
+  "armName": "taiwannorth",
+  "namingTool": null,
+  "backupGeoCode": "twn",
+  "status": "backupOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "Taiwan Northwest",
+  "armName": "taiwannorthwest",
+  "namingTool": null,
+  "backupGeoCode": "twnr",
+  "status": "backupOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "UAE Central",
+  "armName": "uaecentral",
+  "namingTool": "aec",
+  "backupGeoCode": "uac",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "UAE North",
+  "armName": "uaenorth",
+  "namingTool": "aen",
+  "backupGeoCode": "uan",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "UK South",
+  "armName": "uksouth",
+  "namingTool": "uks",
+  "backupGeoCode": "uks",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "UK West",
+  "armName": "ukwest",
+  "namingTool": "ukw",
+  "backupGeoCode": "ukw",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "USDoD Central",
+  "armName": "usdodcentral",
+  "namingTool": "dodc",
+  "backupGeoCode": "udc",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "USDoD East",
+  "armName": "usdodeast",
+  "namingTool": "dode",
+  "backupGeoCode": "ude",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "USGov Arizona",
+  "armName": "usgovarizona",
+  "namingTool": "az",
+  "backupGeoCode": "uga",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "USGov Iowa",
+  "armName": "usgoviowa",
+  "namingTool": "ia",
+  "backupGeoCode": null,
+  "status": "namingToolOnly",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "USGov Texas",
+  "armName": "usgovtexas",
+  "namingTool": "tx",
+  "backupGeoCode": "ugt",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "USGov Virginia",
+  "armName": "usgovvirginia",
+  "namingTool": "va",
+  "backupGeoCode": "ugv",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "West Central US",
+  "armName": "westcentralus",
+  "namingTool": "uswc",
+  "backupGeoCode": "wcus",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "West Europe",
+  "armName": "westeurope",
+  "namingTool": "euw",
+  "backupGeoCode": "we",
+  "status": "differs",
+  "ourCode": "weu",
+  "ourRole": ""
+ },
+ {
+  "name": "West India",
+  "armName": "westindia",
+  "namingTool": "inw",
+  "backupGeoCode": "inw",
+  "status": "match",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "West US",
+  "armName": "westus",
+  "namingTool": "usw",
+  "backupGeoCode": "wus",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "West US 2",
+  "armName": "westus2",
+  "namingTool": "usw2",
+  "backupGeoCode": "wus2",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ },
+ {
+  "name": "West US 3",
+  "armName": "westus3",
+  "namingTool": "usw3",
+  "backupGeoCode": "wus3",
+  "status": "differs",
+  "ourCode": null,
+  "ourRole": null
+ }
+]

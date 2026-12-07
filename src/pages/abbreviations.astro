@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import c from "../data/convention.json";
+import meta from "../data/meta.json";
+import { catalog } from "../lib/catalog.mjs";
+const rows = catalog();
+const used = new Set(c.resources.map((r) => r.abbr));
+const categories = [...new Set(rows.map((r) => r.category))];
+const differs = (r: (typeof rows)[number]) => (r.nt && r.nt.shortName !== r.abbr) || (r.tf && r.tf.slug !== r.abbr);
+const nDiff = rows.filter(differs).length;
+const s = meta.sources.cafAbbreviations;
+---
+<Base title="Resource abbreviations" description="Every official CAF abbreviation for Azure resources, with the Azure Naming Tool short name and Terraform azurecaf slug next to it." wide>
+  <h1>Resource abbreviations</h1>
+  <p class="lead">
+    The official list is the Cloud Adoption Framework page
+    <a href={s.page}>Abbreviation recommendations for Azure resources</a> ({s.count} entries{s.docDate && `, page dated ${s.docDate}`}).
+    The convention uses these and nothing home-grown. The Naming Tool and azurecaf columns show what those tools will generate.
+  </p>
+  <p class="callout warn">{nDiff} resource types have a different short name in the Azure Naming Tool or azurecaf than in CAF (highlighted).
+    If you generate names with one of those tools, override its short name with the CAF one.</p>
+
+  <div class="toolbar">
+    <input type="search" placeholder="Search: key vault, Microsoft.Network, kv…" data-filter-for="abbr" aria-label="Search abbreviations" />
+    <select data-filter-extra="abbr" aria-label="Category">
+      <option value="">All categories</option>
+      {categories.map((cat) => <option value={`cat-${cat.replace(/\W+/g, "-").toLowerCase()}`}>{cat}</option>)}
+    </select>
+    <label><input type="checkbox" value="differs" data-filter-extra="abbr" /> Only where tools differ</label>
+    <label><input type="checkbox" value="used" data-filter-extra="abbr" /> Only used in the convention</label>
+    <span class="muted" data-count-for="abbr"></span>
+  </div>
+
+  <div class="table-scroll"><table id="abbr">
+    <thead><tr><th>Resource</th><th>CAF abbr.</th><th>Resource provider namespace</th><th>Naming Tool</th><th>azurecaf (Terraform)</th><th>Max length</th></tr></thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr data-tags={[`cat-${r.category.replace(/\W+/g, "-").toLowerCase()}`, differs(r) && "differs", used.has(r.abbr) && "used"].filter(Boolean).join(" ")}>
+          <td>{r.resource}<br /><span class="muted">{r.category}</span></td>
+          <td><code class:list={{ ours: used.has(r.abbr) }}>{r.abbr}</code></td>
+          <td class="small"><code>{r.namespace}</code>{r.kind && <span class="muted"> kind: {r.kind}</span>}</td>
+          <td>{r.nt ? <code class:list={{ diff: r.nt.shortName !== r.abbr }}>{r.nt.shortName}</code> : <span class="muted">–</span>}</td>
+          <td>{r.tf ? <><code class:list={{ diff: r.tf.slug !== r.abbr }}>{r.tf.slug}</code> <span class="muted small">{r.tf.name}</span></> : <span class="muted">–</span>}</td>
+          <td>{r.nt?.max ?? r.tf?.max ?? "–"}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p class="note">Bold codes are used in the convention. The azurecaf match is by namespace and slug, so a few rows may point at a related Terraform resource.</p>
+</Base>
+<style>
+  .small { font-size: 0.85rem; }
+  td code { white-space: normal; word-break: break-all; }
+</style>

@@ -1,0 +1,191 @@
+---
+import Base from "../layouts/Base.astro";
+import convention from "../data/convention.json";
+import regions from "../data/regions.json";
+import { catalog } from "../lib/catalog.mjs";
+import { safeJson } from "../lib/safe-json.mjs";
+
+const types = catalog()
+  .filter((t) => !t.descriptive)
+  .map((t) => ({
+    l: t.resource,
+    c: t.category,
+    a: t.abbr,
+    ns: t.namespace,
+    max: t.nt?.max ?? t.tf?.max ?? null,
+    min: t.nt?.min ?? null,
+    re: t.nt?.regex ?? null,
+    vt: t.nt?.validText ?? null,
+    sc: t.nt?.scope ?? t.tf?.scope ?? null,
+  }))
+  .sort((x, y) => x.l.localeCompare(y.l));
+const categories = [...new Set(types.map((t) => t.c))].sort();
+const regionData = regions.map((r) => ({ n: r.name, our: r.ourCode, nt: r.namingTool, bk: r.backupGeoCode }));
+const ours = convention.regions;
+const defaultType = types.findIndex((t) => t.a === "vnet");
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title="NameMyAzure">
+  <h1>Name Azure resources without guessing</h1>
+  <p class="lead">
+    One pattern, the official CAF abbreviations, clear region codes, and a check against Azure's real length and
+    character rules. Pick a resource type below and get a name you can use.
+  </p>
+
+  <div class="pattern" aria-label="Name pattern">
+    {convention.pattern.map((p, i) => (
+      <>
+        {i > 0 && <span class="dash">-</span>}
+        <div class:list={["seg", { opt: p.optional }]}><b>{p.part}</b><span>{p.label}</span></div>
+      </>
+    ))}
+  </div>
+
+  <section class="card builder" id="builder">
+    <h2 style="border:0;margin-top:0;padding-top:0">Name builder</h2>
+    <div class="form">
+      <label>Resource type
+        <select id="type">
+          {categories.map((cat) => (
+            <optgroup label={cat}>
+              {types.map((t, i) => t.c === cat && <option value={i} selected={i === defaultType}>{t.l} ({t.a})</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <label>Workload <input id="workload" type="text" value="erp" autocomplete="off" spellcheck="false" /></label>
+      <label>Component <span class="muted">(optional)</span> <input id="component" type="text" value="" placeholder="app, db, web…" autocomplete="off" spellcheck="false" /></label>
+      <label>Environment
+        <select id="env">
+          {convention.environments.map((e) => <option value={e.code}>{e.code} · {e.meaning}</option>)}
+        </select>
+      </label>
+      <label>Region
+        <select id="region">
+          <optgroup label="Convention regions">
+            {ours.map((r) => <option value={`our:${r.code}`}>{r.code} · {r.name}{r.role ? ` (${r.role})` : ""}</option>)}
+          </optgroup>
+          <optgroup label="All Azure regions">
+            {regionData.map((r, i) => <option value={`all:${i}`}>{r.n}</option>)}
+          </optgroup>
+        </select>
+      </label>
+      <label>Region code list
+        <select id="codes">
+          <option value="our">Convention (deck)</option>
+          <option value="nt">Azure Naming Tool</option>
+          <option value="bk">Azure Backup geo-code</option>
+        </select>
+      </label>
+      <label>Instance <span class="muted">(optional)</span> <input id="instance" type="text" value="001" autocomplete="off" spellcheck="false" /></label>
+    </div>
+
+    <output id="result" class="result" aria-live="polite">
+      <span id="name" class="mono"></span>
+      <button id="copy" type="button">Copy</button>
+    </output>
+    <div id="checks"></div>
+  </section>
+
+  <h2>Start here</h2>
+  <div class="grid">
+    <a class="card link" href={`${base}/guidelines`}><h3>Guidelines</h3><p>Six rules, the name pattern, environment codes, hierarchy, nested resources, backup policies and exceptions.</p></a>
+    <a class="card link" href={`${base}/examples`}><h3>Examples</h3><p>Every example from the convention, checked against today's Azure rules.</p></a>
+    <a class="card link" href={`${base}/abbreviations`}><h3>Abbreviations</h3><p>All official CAF abbreviations, side by side with the Naming Tool and Terraform azurecaf.</p></a>
+    <a class="card link" href={`${base}/regions`}><h3>Region codes</h3><p>Microsoft has no official region abbreviation list. Compare the two lists that exist, and see which codes we use.</p></a>
+    <a class="card link" href={`${base}/rules`}><h3>Naming rules</h3><p>Length, allowed characters and scope for every resource type, from Microsoft Learn.</p></a>
+    <a class="card link" href={`${base}/private-dns-zones`}><h3>Private DNS zones</h3><p>Every private endpoint zone, which ones need a region name or geo-code, and what ALZ creates.</p></a>
+    <a class="card link" href={`${base}/api`}><h3>API, Bicep and Terraform</h3><p>JSON API with a Swagger reference, plus naming modules for Bicep and Terraform.</p></a>
+    <a class="card link" href={`${base}/sources`}><h3>Sources</h3><p>Where each list lives, how it's kept up to date, and when it last changed.</p></a>
+  </div>
+
+  <script type="application/json" id="types-data" set:html={safeJson(types)} />
+  <script type="application/json" id="regions-data" set:html={safeJson({ all: regionData, ours })} />
+  <script>
+    type T = { l: string; a: string; max: number | null; min: number | null; re: string | null; vt: string | null; sc: string | null };
+    type R = { n: string; our: string | null; nt: string | null; bk: string | null };
+    const types: T[] = JSON.parse(document.getElementById("types-data")!.textContent!);
+    const { all, ours } = JSON.parse(document.getElementById("regions-data")!.textContent!) as { all: R[]; ours: { code: string; name: string; armName: string | null }[] };
+    const $ = <E extends HTMLElement>(id: string) => document.getElementById(id) as E;
+    const fields = ["type", "workload", "component", "env", "region", "codes", "instance"].map((id) => $<HTMLInputElement>(id));
+    const toRe = (s: string | null) => { if (!s) return null; for (const f of ["u", ""]) { try { return new RegExp(s, f); } catch {} } return null; };
+    const clean = (s: string) => s.trim().toLowerCase().replace(/[^a-z0-9-]/g, "");
+
+    function regionCode(): { code: string; note?: string } {
+      const v = $<HTMLSelectElement>("region").value;
+      const list = $<HTMLSelectElement>("codes").value as "our" | "nt" | "bk";
+      if (v.startsWith("our:")) {
+        const code = v.slice(4);
+        const o = ours.find((r) => r.code === code)!;
+        const r = all.find((x) => x.our === code);
+        if (list === "our" || !r) return { code, note: !r && list !== "our" ? `${o.name} isn't an Azure region, so only the convention code applies.` : undefined };
+        return pick(r, list);
+      }
+      return pick(all[Number(v.slice(4))], list);
+    }
+    function pick(r: R, list: "our" | "nt" | "bk"): { code: string; note?: string } {
+      const by = { our: r.our, nt: r.nt, bk: r.bk }[list];
+      if (by) return { code: by };
+      const fb = r.nt ?? r.bk ?? r.n.toLowerCase().replace(/\s/g, "");
+      const label = { our: "The convention has no code", nt: "The Naming Tool has no code", bk: "Azure Backup has no geo-code" }[list];
+      return { code: fb, note: `${label} for ${r.n}; using ${fb}. Agree a code before using it.` };
+    }
+
+    function render() {
+      const t = types[Number($<HTMLSelectElement>("type").value)];
+      const region = regionCode();
+      const parts = [t.a, clean($<HTMLInputElement>("workload").value), clean($<HTMLInputElement>("component").value), $<HTMLSelectElement>("env").value, region.code, clean($<HTMLInputElement>("instance").value)].filter(Boolean);
+      const re = toRe(t.re);
+      let name = parts.join("-");
+      const checks: [string, string][] = [];
+      if (re && !re.test(name) && re.test(parts.join(""))) {
+        name = parts.join("");
+        checks.push(["info", "Hyphens aren't allowed for this resource type, so the parts are joined without them."]);
+      }
+      if (t.max && name.length > t.max) checks.push(["bad", `${name.length} characters, the limit is ${t.max}. Shorten the workload or component.`]);
+      else if (t.max) checks.push(["ok", `${name.length} of ${t.max} characters`]);
+      if (t.min && name.length < t.min) checks.push(["bad", `At least ${t.min} characters are needed.`]);
+      if (re && !re.test(name)) checks.push(["bad", `Doesn't match the allowed pattern${t.vt ? `: ${t.vt}` : ""}`]);
+      else if (re) checks.push(["ok", `Allowed characters${t.vt ? `: ${t.vt}` : ""}`]);
+      if (!re && !t.max) checks.push(["warn", "No machine-readable rule for this type. Check the Naming rules page."]);
+      if (t.sc && /global/i.test(t.sc)) checks.push(["warn", "Must be globally unique across Azure. Add an org code if the name may be taken."]);
+      if (region.note) checks.push(["warn", region.note]);
+      $("name").textContent = name;
+      // Built with DOM nodes and textContent: upstream rule text is never parsed as HTML.
+      const ul = document.createElement("ul");
+      ul.className = "checks";
+      for (const [k, m] of checks) {
+        const li = document.createElement("li");
+        const badge = document.createElement("span");
+        badge.className = `badge ${k}`;
+        badge.textContent = ({ ok: "OK", bad: "Fix", warn: "Note", info: "Info" } as Record<string, string>)[k];
+        li.append(badge, " ", m);
+        ul.append(li);
+      }
+      $("checks").replaceChildren(ul);
+    }
+    fields.forEach((f) => f.addEventListener("input", render));
+    fields.forEach((f) => f.addEventListener("change", render));
+    $("copy").addEventListener("click", async () => {
+      await navigator.clipboard.writeText($("name").textContent ?? "");
+      $("copy").textContent = "Copied";
+      setTimeout(() => ($("copy").textContent = "Copy"), 1200);
+    });
+    render();
+  </script>
+</Base>
+
+<style>
+  .form { display: grid; gap: 0.75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .form label { display: flex; flex-direction: column; gap: 0.25rem; font-weight: 600; }
+  .form label .muted { font-weight: 400; }
+  .form select, .form input { font-weight: 400; width: 100%; }
+  .result { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; padding: 0.9rem 1rem; background: var(--blue-soft); border-radius: 8px; }
+  #name { font-size: 1.45rem; font-weight: 700; color: var(--blue); word-break: break-all; }
+  #copy { font: inherit; font-size: 0.85rem; padding: 0.3rem 0.8rem; border: 1px solid var(--blue); background: var(--surface); color: var(--blue); border-radius: 6px; cursor: pointer; }
+  :global(ul.checks) { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.3rem; font-size: 0.93rem; }
+  a.card.link { text-decoration: none; color: inherit; }
+  a.card.link:hover { border-color: var(--blue); }
+  a.card.link h3 { color: var(--blue); }
+  a.card.link p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+</style>

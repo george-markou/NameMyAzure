@@ -1,0 +1,95 @@
+{
+ "fetchedAt": "2026-12-06T18:26:38.742Z",
+ "sources": {
+  "cafAbbreviations": {
+   "title": "Abbreviation recommendations for Azure resources (CAF)",
+   "owner": "Microsoft Learn",
+   "page": "https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/cloud-adoption-framework/main/docs/ready/azure-best-practices/resource-abbreviations.md",
+   "count": 219,
+   "sha256": "5ac784a30a906128",
+   "docDate": "05/23/2025",
+   "lastCommit": null
+  },
+  "nameRules": {
+   "title": "Naming rules and restrictions for Azure resources",
+   "owner": "Microsoft Learn",
+   "page": "https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/main/articles/azure-resource-manager/management/resource-name-rules.md",
+   "count": 402,
+   "sha256": "d7cb0e63c9930a50",
+   "docDate": "08/05/2026",
+   "lastCommit": null
+  },
+  "backupGeoCodes": {
+   "title": "Azure Backup geo-code mapping",
+   "owner": "Microsoft Learn",
+   "page": "https://learn.microsoft.com/azure/backup/scripts/geo-code-list",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/main/articles/backup/scripts/geo-code-list.md",
+   "count": 76,
+   "sha256": "ea560e1631a61db7",
+   "docDate": "04/29/2026",
+   "lastCommit": null
+  },
+  "namingToolResourceTypes": {
+   "title": "Azure Naming Tool resourcetypes.json",
+   "owner": "GitHub · Azure/AzureNamingTool",
+   "page": "https://github.com/Azure/AzureNamingTool/blob/main/src/repository/resourcetypes.json",
+   "url": "https://raw.githubusercontent.com/Azure/AzureNamingTool/main/src/repository/resourcetypes.json",
+   "count": 432,
+   "sha256": "04cdf5719487fedb",
+   "docDate": null,
+   "lastCommit": null
+  },
+  "namingToolLocations": {
+   "title": "Azure Naming Tool resourcelocations.json",
+   "owner": "GitHub · Azure/AzureNamingTool",
+   "page": "https://github.com/Azure/AzureNamingTool/blob/main/src/repository/resourcelocations.json",
+   "url": "https://raw.githubusercontent.com/Azure/AzureNamingTool/main/src/repository/resourcelocations.json",
+   "count": 72,
+   "sha256": "9e509b2d49c2e568",
+   "docDate": null,
+   "lastCommit": null
+  },
+  "azurecaf": {
+   "title": "aztfmod/azurecaf resourceDefinition.json (Terraform)",
+   "owner": "GitHub · aztfmod/terraform-provider-azurecaf",
+   "page": "https://github.com/aztfmod/terraform-provider-azurecaf/blob/main/resourceDefinition.json",
+   "url": "https://raw.githubusercontent.com/aztfmod/terraform-provider-azurecaf/main/resourceDefinition.json",
+   "count": 520,
+   "sha256": "0bdf13e9718752c6",
+   "docDate": null,
+   "lastCommit": null
+  },
+  "privateDnsZones": {
+   "title": "Azure Private Endpoint private DNS zone values",
+   "owner": "Microsoft Learn",
+   "page": "https://learn.microsoft.com/azure/private-link/private-endpoint-dns",
+   "url": "https://raw.githubusercontent.com/MicrosoftDocs/azure-docs/main/articles/private-link/private-endpoint-dns.md",
+   "count": 190,
+   "sha256": "73b30e9c3b284420",
+   "docDate": "08/11/2026",
+   "lastCommit": null
+  },
+  "alzBicepDnsZones": {
+   "title": "ALZ / AVM Bicep pattern: private-link-private-dns-zones",
+   "owner": "GitHub · Azure/bicep-registry-modules",
+   "page": "https://github.com/Azure/bicep-registry-modules/tree/main/avm/ptn/network/private-link-private-dns-zones",
+   "url": "https://raw.githubusercontent.com/Azure/bicep-registry-modules/main/avm/ptn/network/private-link-private-dns-zones/main.bicep",
+   "count": 83,
+   "sha256": "4d9211edf5556816",
+   "docDate": null,
+   "lastCommit": null
+  },
+  "alzTerraformDnsZones": {
+   "title": "ALZ / AVM Terraform pattern: private-link-private-dns-zones",
+   "owner": "GitHub · Azure/terraform-azurerm-avm-ptn-network-private-link-private-dns-zones",
+   "page": "https://github.com/Azure/terraform-azurerm-avm-ptn-network-private-link-private-dns-zones",
+   "url": "https://raw.githubusercontent.com/Azure/terraform-azurerm-avm-ptn-network-private-link-private-dns-zones/main/variables.tf",
+   "count": 85,
+   "sha256": "330804deeeff4611",
+   "docDate": null,
+   "lastCommit": null
+  }
+ }
+}
