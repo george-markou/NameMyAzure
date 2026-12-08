@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import meta from "../data/meta.json";
 interface Props { title: string; description?: string; wide?: boolean }
 const { title, description = "Name Azure resources the CAF way: patterns, abbreviations, region codes and rules, refreshed from Microsoft Learn and GitHub.", wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -16,7 +15,6 @@ const nav = [
   ["/api", "API"],
 ];
 const here = Astro.url.pathname.replace(base, "").replace(/\/$/, "").replace(/\/index\.html$/, "") || "/";
-const fetched = new Date(meta.fetchedAt).toISOString().slice(0, 10);
 ---
 <!doctype html>
 <html lang="en">
@@ -55,10 +53,7 @@ const fetched = new Date(meta.fetchedAt).toISOString().slice(0, 10);
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p>
-          Data fetched {fetched} from Microsoft Learn (CAF abbreviations, naming rules, Azure Backup geo-codes),
-          the Azure Naming Tool and aztfmod/azurecaf. <a href={`${base}/sources`}>Sources and update log</a>.
-        </p>
+        <p>Built by George Markou, Microsoft MVP (Azure Hybrid &amp; Migration).</p>
         <p>Not an official Microsoft site. Guidelines based on the "Azure Naming Convention" deck (CAF-based standard).</p>
       </div>
     </footer>
