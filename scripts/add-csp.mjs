@@ -31,7 +31,7 @@ for (const file of walk(dir).filter((f) => f.endsWith(".html"))) {
   html = html.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/, "");
   const hashes = new Set();
   for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
-    if (/type="application\/json"/.test(m[1])) continue; // data, never executed
+    if (/type="application\/(ld\+)?json"/.test(m[1])) continue; // data, never executed
     hashes.add(sha(m[2]));
     allHashes.add(sha(m[2]));
   }
