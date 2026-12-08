@@ -1,0 +1,41 @@
+name: Data or naming issue
+description: A wrong or missing abbreviation, region code, naming rule or private DNS zone.
+labels: [data]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of data
+      options:
+        - Resource abbreviation
+        - Region code
+        - Naming rule (length, characters, scope)
+        - Private DNS zone
+        - Convention guidance or example
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Resource type, region or zone
+      placeholder: Microsoft.Network/virtualNetworks, germanywestcentral, privatelink.blob.core.windows.net ...
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What NameMyAzure shows
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What it should be
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link that shows the correct value (Microsoft Learn, Azure Naming Tool, azurecaf, ALZ ...).

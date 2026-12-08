@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/george-markou/NameMyAzure/security/advisories/new
+    about: Please report security problems privately, not as a public issue.
+  - name: Official Azure naming rules (Microsoft Learn)
+    url: https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules
+    about: NameMyAzure is not an official Microsoft site. For problems with Azure itself, use Microsoft's channels.
