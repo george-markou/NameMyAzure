@@ -9,22 +9,22 @@ const byId = Object.fromEntries(links.sources.map((s) => [s.id, s]));
 const src = meta.sources;
 const fmt = (d: string | null | undefined) => (d ? new Date(d).toISOString().slice(0, 10) : null);
 ---
-<Base title="Sources" description="Where the official and machine-readable Azure naming lists live, and how this site keeps them up to date.">
+<Base title="Sources" description="Where the official and machine-readable Azure naming lists live.">
   <h1>Where to find the Azure naming lists</h1>
   <p class="lead">
     Microsoft publishes one official list of resource abbreviations and one official page of naming rules.
-    There is <strong>no official list of region abbreviations</strong>. Here's where each list lives, which ones are
-    available as data, and how this site keeps them current.
+    There is <strong>no official list of region abbreviations</strong>. Here's where each list lives and which ones are
+    available as data.
   </p>
   <nav class="toc" aria-label="On this page">
     <a href="#abbreviations">Resource abbreviations</a><a href="#rules">Naming rules</a><a href="#regions">Region codes</a>
-    <a href="#pipeline">How the data stays current</a><a href="#all">All sources</a>
+    <a href="#all">All sources</a>
   </nav>
 
   <h2 id="abbreviations">Resource abbreviations</h2>
   <p>The official source is the Cloud Adoption Framework page <a href={src.cafAbbreviations.page}>{src.cafAbbreviations.title}</a>.
     It maps each resource type and its resource provider namespace to a short prefix such as <code>rg</code>, <code>vnet</code> or <code>kv</code>.
-    It's a web page, but its Markdown source is on GitHub, which is what the pipeline reads.</p>
+    It's a web page, but its Markdown source is on GitHub, which is what this site reads.</p>
   <p>As data, for scripts, IaC or a generator:</p>
   <ul>
     <li><a href={src.namingToolResourceTypes.page}>Azure Naming Tool <code>resourcetypes.json</code></a>: short name plus length, valid characters and a validation regex per type ({src.namingToolResourceTypes.count} types). The CAF naming page recommends this tool.</li>
@@ -42,15 +42,6 @@ const fmt = (d: string | null | undefined) => (d ? new Date(d).toISOString().sli
     <li><a href={src.backupGeoCodes.page}>Azure Backup geo-code mapping</a>: the codes Azure Backup and Site Recovery use in private endpoint DNS names. Official, but made for DNS, not naming.</li>
   </ul>
   <p><strong>Which should you use?</strong> If your teams generate names with the Naming Tool, use its codes. If you already have codes, keep them and add them as custom locations in the tool. If names don't need to be short, the full ARM name (<code>westeurope</code>) avoids the question. Full comparison: <a href={`${base}/regions`}>Region codes</a>.</p>
-
-  <h2 id="pipeline">How the data stays current</h2>
-  <ol>
-    <li>Every Monday a GitHub Actions workflow downloads the {Object.keys(src).length} sources below (Microsoft Learn pages through their Markdown source in the MicrosoftDocs GitHub repos, the JSON files directly).</li>
-    <li>It parses them into JSON under <code>src/data/</code>, refusing to write anything if a source looks truncated or its format changed.</li>
-    <li>It re-checks every example in the convention against the new rules, and that the convention's abbreviations and region codes still exist.</li>
-    <li>If anything changed, it opens a pull request listing the added, removed and changed entries. Merging it rebuilds and publishes the site.</li>
-  </ol>
-  <p class="note">Last fetched {fmt(meta.fetchedAt)}.</p>
 
   <h2 id="all">All sources</h2>
   <div class="table-scroll"><table>

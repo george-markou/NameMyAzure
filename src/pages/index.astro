@@ -96,7 +96,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <a class="card link" href={`${base}/rules`}><h3>Naming rules</h3><p>Length, allowed characters and scope for every resource type, from Microsoft Learn.</p></a>
     <a class="card link" href={`${base}/private-dns-zones`}><h3>Private DNS zones</h3><p>Every private endpoint zone, which ones need a region name or geo-code, and what ALZ creates.</p></a>
     <a class="card link" href={`${base}/api`}><h3>API, Bicep and Terraform</h3><p>JSON API with a Swagger reference, plus naming modules for Bicep and Terraform.</p></a>
-    <a class="card link" href={`${base}/sources`}><h3>Sources</h3><p>Where each list lives, how it's kept up to date, and when it last changed.</p></a>
+    <a class="card link" href={`${base}/sources`}><h3>Sources</h3><p>Where each list lives, which ones are available as data, and when each last changed.</p></a>
   </div>
 
   <script type="application/json" id="types-data" set:html={safeJson(types)} />
